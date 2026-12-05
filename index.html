@@ -92,6 +92,13 @@
   .eyebrow{ font-family:"JetBrains Mono",monospace; font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
   .num{ font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums; }
   .prose-c{ max-width:62ch; }
+  /* Πλήρης στοίχιση κειμένου σε όλο το site (παράγραφοι, FAQ, cards, modals) */
+  main p:not(.eyebrow):not(.num):not(.ph-spec):not(.err):not(.hint),
+  .faq-body, dialog p, footer p.max-w-sm{
+    text-align:justify; text-justify:inter-word;
+    -webkit-hyphens:auto; hyphens:auto; hyphenate-limit-chars:7 3 3;
+    text-wrap:pretty; overflow-wrap:break-word;
+  }
 
   /* Buttons */
   .btn{ display:inline-flex; align-items:center; justify-content:center; gap:.6rem; min-height:48px; padding:.8rem 1.35rem;
@@ -450,7 +457,7 @@
       <h1 id="hero-title" class="h-display text-[3.4rem] sm:text-[4.6rem] lg:text-[5.6rem] mt-5 hero-title-in" data-i18n="hero.title">
         Η προστασία του αθλητή ξεκινά <span class="text-blood-500">πριν το πρώτο καμπανάκι</span>
       </h1>
-      <p class="mt-6 text-lg text-[#C9D2DE] prose-c leading-relaxed hero-in" style="animation-delay:.35s" data-i18n="hero.sub">
+      <p class="mt-6 text-[1.0625rem] sm:text-lg text-[#C9D2DE] prose-c leading-relaxed hero-in" style="animation-delay:.35s" data-i18n="hero.sub">
         Αγωνιστικό hand wrapping με γάζα & tape και διαχείριση αιμορραγιών και οιδημάτων στη γωνία — για <strong class="text-gauze font-semibold">Boxing, MMA, Kickboxing & Muay Thai</strong>. Για μεμονωμένους αθλητές και για ολόκληρες fight cards.
       </p>
       <div class="mt-8 flex flex-col sm:flex-row gap-3 hero-in" style="animation-delay:.5s">
