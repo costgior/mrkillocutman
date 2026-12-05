@@ -225,7 +225,7 @@
   #to-top:focus{ outline:none; }
   #to-top:focus-visible{ outline:2px solid var(--red-hi); outline-offset:4px; border-radius:50%; }
   #to-top:active{ transform:scale(.94); }
-  #to-top svg.ring{ position:absolute; inset:-1px; width:52px; height:52px; transform:rotate(-90deg); pointer-events:none; }
+  #to-top svg.progress-ring{ position:absolute; inset:-1px; width:52px; height:52px; transform:rotate(-90deg); pointer-events:none; }
   #to-top .ring-fg{ stroke:var(--red-hi); stroke-linecap:round; stroke-dasharray:151; stroke-dashoffset:151; transition:stroke-dashoffset .1s linear; }
   #to-top .arrow{ transition:transform .25s var(--ease-out); }
   #to-top:hover .arrow{ transform:translateY(-2px); }
@@ -1117,7 +1117,7 @@
 
 <!-- Back to top -->
 <button id="to-top" type="button" aria-label="Επιστροφή στην αρχή">
-  <svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="2.5"/><circle class="ring-fg" cx="26" cy="26" r="24" fill="none" stroke-width="2.5"/></svg>
+  <svg class="progress-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="2.5"/><circle class="ring-fg" cx="26" cy="26" r="24" fill="none" stroke-width="2.5"/></svg>
   <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </button>
 
