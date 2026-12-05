@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<!--
+  CUTMAN MR. KILLO — single-file site (HTML5 + Tailwind CDN + Vanilla JS)
+  ---------------------------------------------------------------------
+  ΠΡΙΝ ΤΗ ΔΗΜΟΣΙΕΥΣΗ — αντικαταστήστε (search & replace):
+    • CUTMAN MR. KILLO / Apex Cutman  → το όνομα του brand σας
+    • +306900000000 / 690 000 0000      → πραγματικό τηλέφωνο (και στο CONFIG.whatsapp, χωρίς +)
+    • info@apexcutman.gr                → πραγματικό email
+    • apexcutman (Instagram handle)     → πραγματικό handle
+    • https://costgior.github.io/mrkillocutman/        → πραγματικό domain (canonical, OG, JSON-LD)
+    • Εικόνες: βελτιστοποιημένα WebP στο media/web/ (τα πρωτότυπα μένουν στο media/).
+  Σεμινάρια: CONFIG.seminars = false κρύβει κάρτα, ενότητα, link & επιλογή φόρμας.
+  Για production προτείνεται build του Tailwind (CLI) αντί για το CDN script.
+-->
+<html lang="el" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutman & Αγωνιστικό Hand Wrapping | CUTMAN MR. KILLO — Αθήνα & όλη η Ελλάδα</title>
+<meta name="description" content="Επαγγελματικές υπηρεσίες cutman και αγωνιστικού hand wrapping για Boxing, MMA, Kickboxing & Muay Thai. Υποστήριξη γωνίας, κάλυψη fight cards για promoters και σεμινάρια. Αθήνα – όλη η Ελλάδα.">
+<meta name="theme-color" content="#0B0D10">
+<link rel="canonical" href="https://costgior.github.io/mrkillocutman/">
+<link rel="alternate" hreflang="el" href="https://costgior.github.io/mrkillocutman/">
+<link rel="alternate" hreflang="en" href="https://costgior.github.io/mrkillocutman/?lang=en">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="el_GR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:site_name" content="CUTMAN MR. KILLO">
+<meta property="og:title" content="Cutman & Αγωνιστικό Hand Wrapping — CUTMAN MR. KILLO">
+<meta property="og:description" content="Hand wrapping με γάζα & tape, διαχείριση τραυμάτων στη γωνία και κάλυψη ολόκληρων fight cards. Boxing, MMA, Kickboxing, Muay Thai.">
+<meta property="og:url" content="https://costgior.github.io/mrkillocutman/">
+<meta property="og:image" content="https://costgior.github.io/mrkillocutman/media/web/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" href="media/web/emblem.png">
+<link rel="apple-touch-icon" href="media/web/emblem.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Και οι τρεις γραμματοσειρές υποστηρίζουν πλήρως ελληνικά (η Bebas Neue / Oswald ΔΕΝ έχουν ελληνικούς χαρακτήρες) -->
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: { 950: '#0B0D10', 900: '#13171D', 800: '#1A1F27', 700: '#242B35' },
+          blood: { 500: '#EF4444', 600: '#DC2626', 700: '#B91C1C' },
+          gauze: '#F3F4F6',
+          steel: '#94A3B8'
+        },
+        fontFamily: {
+          display: ['"Sofia Sans Extra Condensed"', 'Impact', 'sans-serif'],
+          sans: ['Manrope', 'system-ui', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+        },
+        maxWidth: { site: '76rem' }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root{
+    --bg:#0B0D10; --surface:#13171D; --surface-2:#1A1F27;
+    --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.14);
+    --text:#F3F4F6; --muted:#A7B3C4; /* 8.9:1 on --bg */
+    --red:#DC2626; --red-hi:#EF4444;
+    --ease-out:cubic-bezier(.22,1,.36,1);
+    --header-h:72px;
+  }
+  html{ scroll-padding-top: calc(var(--header-h) + 16px); -webkit-text-size-adjust:100%; }
+  html,body{ overflow-x:clip; }
+  body{ background:var(--bg); color:var(--text); font-family:Manrope,system-ui,sans-serif; text-rendering:optimizeLegibility; }
+  ::selection{ background:var(--red); color:#fff; }
+
+  /* Grid backdrop */
+  .grid-bg{
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+            mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+  }
+  .hairline{ border:1px solid var(--line); }
+  .card{ background:var(--surface); border:1px solid var(--line); border-radius:6px; }
+  .h-display{ font-family:"Sofia Sans Extra Condensed",Impact,sans-serif; font-weight:800; letter-spacing:.005em; line-height:.92; text-transform:uppercase; text-wrap:balance; }
+  .eyebrow{ font-family:"JetBrains Mono",monospace; font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .num{ font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums; }
+  .prose-c{ max-width:62ch; }
+
+  /* Buttons */
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:.6rem; min-height:48px; padding:.8rem 1.35rem;
+        font-weight:700; font-size:.95rem; border-radius:4px; transition:background-color .2s, border-color .2s, color .2s, transform .15s var(--ease-out);
+        cursor:pointer; touch-action:manipulation; }
+  .btn:active{ transform:scale(.98); }
+  .btn-primary{ background:var(--red); color:#fff; }
+  .btn-primary:hover{ background:var(--red-hi); }
+  .btn-ghost{ border:1px solid var(--line-strong); color:var(--text); background:rgba(255,255,255,.02); }
+  .btn-ghost:hover{ border-color:rgba(255,255,255,.3); background:rgba(255,255,255,.05); }
+  .btn-wa{ border:1px solid rgba(37,211,102,.45); color:#fff; background:rgba(37,211,102,.08); }
+  .btn-wa:hover{ background:rgba(37,211,102,.16); border-color:rgba(37,211,102,.7); }
+
+  :focus-visible{ outline:2px solid var(--red-hi); outline-offset:3px; border-radius:3px; }
+
+  /* Header */
+  #site-header{ transition: background-color .25s, border-color .25s, backdrop-filter .25s; }
+  #site-header.is-scrolled{ background:rgba(11,13,16,.86); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom-color:var(--line); }
+  .nav-link{ position:relative; white-space:nowrap; color:var(--muted); font-weight:600; font-size:.9rem; padding:.5rem .1rem; transition:color .2s; }
+  .nav-link:hover, .nav-link[aria-current="true"]{ color:var(--text); }
+  .nav-link::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--red); transform:scaleX(0); transform-origin:left; transition:transform .3s var(--ease-out); }
+  .nav-link[aria-current="true"]::after{ transform:scaleX(1); }
+
+  .lang-btn{ font-family:"JetBrains Mono",monospace; font-size:.75rem; font-weight:700; min-width:40px; min-height:36px; padding:0 .55rem; color:var(--muted); transition:color .2s, background-color .2s; }
+  .lang-btn[aria-pressed="true"]{ background:var(--text); color:var(--bg); }
+
+  /* Mobile drawer */
+  #mobile-nav{ transform:translateY(-8px); opacity:0; visibility:hidden; transition:opacity .2s, transform .25s var(--ease-out), visibility 0s .25s; }
+  #mobile-nav.open{ transform:none; opacity:1; visibility:visible; transition:opacity .2s, transform .25s var(--ease-out); }
+
+  /* Image placeholders — αντικαταστήστε με <img> (ίδιο aspect-ratio) */
+  .ph{ position:relative; overflow:hidden; background:
+        radial-gradient(120% 80% at 70% 20%, rgba(220,38,38,.18), transparent 55%),
+        linear-gradient(160deg,#1A1F27 0%,#0E1115 70%); }
+  .ph::before{ content:""; position:absolute; inset:0; opacity:.5;
+        background-image: repeating-linear-gradient(115deg, rgba(243,244,246,.05) 0 2px, transparent 2px 14px),
+                          repeating-linear-gradient(25deg, rgba(243,244,246,.035) 0 1px, transparent 1px 11px); }
+  .ph::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(11,13,16,.92), rgba(11,13,16,.1) 55%); }
+  .ph > img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .ph figcaption{ position:absolute; z-index:2; left:1rem; right:1rem; bottom:1rem; }
+  .ph-spec{ font-family:"JetBrains Mono",monospace; font-size:.68rem; letter-spacing:.06em; color:#8796AA; }
+
+  /* Corner timer ring */
+  .ring-track{ stroke:rgba(255,255,255,.08); }
+  .ring-bar{ stroke:var(--red); stroke-dasharray:289; stroke-dashoffset:0; transform:rotate(-90deg); transform-origin:50% 50%; animation:ring 60s linear infinite; }
+  @keyframes ring{ to{ stroke-dashoffset:289; } }
+
+  /* Tabs */
+  .tab{ position:relative; min-height:52px; padding:.75rem 1.1rem; font-weight:700; color:var(--muted); border-bottom:2px solid transparent; transition:color .2s, border-color .2s, background-color .2s; text-align:left; }
+  .tab:hover{ color:var(--text); }
+  .tab[aria-selected="true"]{ color:var(--text); border-bottom-color:var(--red); background:rgba(255,255,255,.025); }
+  [role="tabpanel"]{ animation:fade .35s var(--ease-out); }
+  @keyframes fade{ from{ opacity:0; transform:translateY(6px);} to{ opacity:1; transform:none; } }
+
+  /* FAQ */
+  .faq summary{ list-style:none; cursor:pointer; }
+  .faq summary::-webkit-details-marker{ display:none; }
+  .faq .chev{ transition:transform .3s var(--ease-out); }
+  .faq[open] .chev{ transform:rotate(45deg); }
+  .faq[open]{ border-color:var(--line-strong); }
+  .faq .faq-body{ animation:fade .3s var(--ease-out); }
+
+  /* Form */
+  .field label{ display:block; font-size:.82rem; font-weight:700; margin-bottom:.4rem; color:#D7DEE8; }
+  .field .req{ color:var(--red-hi); }
+  .input{ width:100%; min-height:48px; background:#0E1115; border:1px solid var(--line-strong); border-radius:4px; padding:.7rem .85rem; color:var(--text); font-size:16px; transition:border-color .2s, box-shadow .2s; }
+  .input::placeholder{ color:#6B788A; }
+  .input:hover{ border-color:rgba(255,255,255,.24); }
+  .input:focus{ outline:none; border-color:var(--red-hi); box-shadow:0 0 0 3px rgba(239,68,68,.22); }
+  .input[aria-invalid="true"]{ border-color:#F87171; }
+  select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5 6 6.5l5-5' stroke='%2394A3B8' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right .9rem center; padding-right:2.4rem; }
+  input[type="date"].input::-webkit-calendar-picker-indicator{ filter:invert(.7); cursor:pointer; }
+  .err{ display:none; margin-top:.4rem; font-size:.8rem; color:#FCA5A5; font-weight:600; }
+  .err.show{ display:flex; gap:.35rem; align-items:flex-start; }
+  .hint{ margin-top:.35rem; font-size:.78rem; color:#8B98AB; }
+
+  /* Reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* Dialog */
+  dialog{ background:var(--surface); color:var(--text); border:1px solid var(--line-strong); border-radius:8px; padding:0; width:min(680px, calc(100vw - 2rem)); max-height:min(80dvh, 760px); }
+  dialog::backdrop{ background:rgba(5,6,8,.78); backdrop-filter:blur(3px); }
+  dialog[open]{ animation:dlg .25s var(--ease-out); }
+  @keyframes dlg{ from{ opacity:0; transform:translateY(10px) scale(.985);} to{ opacity:1; transform:none; } }
+
+  /* Toast */
+  #toast{ transform:translate(-50%,16px); opacity:0; visibility:hidden; transition:transform .3s var(--ease-out), opacity .2s, visibility 0s .3s; }
+  #toast.show{ transform:translate(-50%,0); opacity:1; visibility:visible; transition:transform .3s var(--ease-out), opacity .2s; }
+
+
+
+  /* ===== Faded photo edges — φωτογραφίες που "σβήνουν" στο σκούρο φόντο ===== */
+  .ph-fade{ background:transparent; }
+  .ph-fade::before, .ph-fade::after{ display:none; }
+  .ph-fade > img, .g-fade img{
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0, rgba(0,0,0,.6) 7%, #000 18%, #000 82%, rgba(0,0,0,.6) 93%, transparent 100%),
+      linear-gradient(to bottom, transparent 0, rgba(0,0,0,.6) 6%, #000 16%, #000 74%, rgba(0,0,0,.55) 88%, transparent 100%);
+    -webkit-mask-composite: source-in;
+            mask-image:
+      linear-gradient(to right, transparent 0, rgba(0,0,0,.6) 7%, #000 18%, #000 82%, rgba(0,0,0,.6) 93%, transparent 100%),
+      linear-gradient(to bottom, transparent 0, rgba(0,0,0,.6) 6%, #000 16%, #000 74%, rgba(0,0,0,.55) 88%, transparent 100%);
+            mask-composite: intersect;
+  }
+  .g-fade img{
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%),
+      linear-gradient(to bottom, transparent 0, #000 12%, #000 78%, transparent 100%);
+            mask-image:
+      linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%),
+      linear-gradient(to bottom, transparent 0, #000 12%, #000 78%, transparent 100%);
+  }
+  /* απαλή κόκκινη "αύρα" πίσω από κάθε φωτογραφία */
+  .ph-fade, .g-fade{ isolation:isolate; }
+  .ph-fade > img, .g-fade img{ z-index:0; }
+  .ph-fade figcaption{ z-index:2; }
+  .g-fade::before{ content:""; position:absolute; inset:18%; z-index:-1; border-radius:50%; background:rgba(220,38,38,.10); filter:blur(40px); opacity:0; transition:opacity .5s; }
+  @media (hover:hover){ .g-fade:hover::before{ opacity:1; } }
+  /* ================= MOTION SYSTEM ================= */
+  /* Scroll progress */
+  #progress{ position:fixed; top:0; left:0; right:0; height:2px; z-index:70; background:linear-gradient(90deg,#B91C1C,#EF4444); transform-origin:0 50%; transform:scaleX(0); pointer-events:none; }
+
+  /* Reveal variants */
+  .reveal[data-fx="left"]{ transform:translateX(-28px); }
+  .reveal[data-fx="right"]{ transform:translateX(28px); }
+  .reveal[data-fx="scale"]{ transform:scale(.96); }
+  .reveal[data-fx="clip"]{ opacity:1; transform:none; clip-path:inset(100% 0 0 0); transition:clip-path 1s var(--ease-out); }
+  .reveal[data-fx="clip"] img{ transform:scale(1.15); transition:transform 1.4s var(--ease-out); }
+  .reveal.in[data-fx]{ transform:none; }
+  .reveal.in[data-fx="clip"]{ clip-path:inset(0 0 0 0); }
+  .reveal.in[data-fx="clip"] img{ transform:scale(1); }
+
+  /* Hero entrance */
+  .hero-in{ opacity:0; transform:translateY(24px); animation:heroIn .9s var(--ease-out) forwards; }
+  .hero-title-in{ clip-path:inset(0 0 100% 0); transform:translateY(30px); animation:titleIn 1.1s var(--ease-out) .15s forwards; }
+  .hero-media-in{ clip-path:inset(0 0 100% 0); animation:mediaIn 1.3s var(--ease-out) .35s forwards; }
+  .hero-media-in > img{ transform:scale(1.18); animation:mediaZoom 2.2s var(--ease-out) .35s forwards; }
+  @keyframes heroIn{ to{ opacity:1; transform:none; } }
+  @keyframes titleIn{ to{ clip-path:inset(0 0 -10% 0); transform:none; } }
+  @keyframes mediaIn{ to{ clip-path:inset(0 0 0 0); } }
+  @keyframes mediaZoom{ to{ transform:scale(1); } }
+  .parallax{ will-change:transform; }
+
+  /* Ambient glow drift */
+  .glow-drift{ animation:drift 14s ease-in-out infinite alternate; }
+  @keyframes drift{ from{ transform:translate3d(0,0,0) scale(1);} to{ transform:translate3d(-60px,40px,0) scale(1.15);} }
+
+  /* Marquee */
+  .marquee{ overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+  .marquee-track{ display:flex; width:max-content; animation:marquee 38s linear infinite; }
+  .marquee:hover .marquee-track{ animation-play-state:paused; }
+  @keyframes marquee{ to{ transform:translateX(-50%); } }
+
+  /* Card interactions: lift, red edge sweep, cursor spotlight */
+  .fx-card{ position:relative; overflow:hidden; transition:transform .35s var(--ease-out), border-color .25s, box-shadow .35s; }
+  .fx-card::before{ content:""; position:absolute; left:0; right:0; top:0; height:2px; background:var(--red); transform:scaleX(0); transform-origin:left; transition:transform .45s var(--ease-out); z-index:1; }
+  .fx-card::after{ content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .3s;
+     background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%), rgba(239,68,68,.10), transparent 60%); }
+  @media (hover:hover){
+    .fx-card:hover{ transform:translateY(-4px); box-shadow:0 18px 40px -18px rgba(0,0,0,.7); border-color:rgba(255,255,255,.18); }
+    .fx-card:hover::before{ transform:scaleX(1); }
+    .fx-card:hover::after{ opacity:1; }
+    .fx-card:hover .fx-icon{ transform:rotate(-8deg) scale(1.12); }
+  }
+  .fx-icon{ transition:transform .4s var(--ease-out); }
+
+  /* Buttons: sheen + arrow nudge */
+  .btn-primary{ position:relative; overflow:hidden; isolation:isolate; }
+  .btn-primary::after{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%); transform:translateX(-120%); transition:transform .7s var(--ease-out); }
+  .btn-primary:hover::after{ transform:translateX(120%); }
+  .btn svg:last-child{ transition:transform .25s var(--ease-out); }
+  .btn:hover svg:last-child{ transform:translateX(3px); }
+
+  /* Process line draw + step pop */
+  .draw-line{ transform:scaleX(0); transform-origin:left; transition:transform 1.6s var(--ease-out) .2s; }
+  .draw-line.in{ transform:scaleX(1); }
+  .step-num{ transition:transform .5s cubic-bezier(.34,1.56,.64,1), background-color .3s; }
+  .reveal:not(.in) .step-num{ transform:scale(.4); }
+
+  /* Heading accent bar */
+  .h-accent{ position:relative; }
+  .h-accent::after{ content:""; display:block; width:56px; height:3px; margin-top:.9rem; background:var(--red); transform:scaleX(0); transform-origin:left; transition:transform .8s var(--ease-out) .25s; }
+  .h-accent.in::after{ transform:scaleX(1); }
+
+  /* Gallery hover */
+  .g-item img{ transition:transform .7s var(--ease-out), filter .5s; filter:saturate(.85); }
+  @media (hover:hover){ .g-item:hover img{ filter:saturate(1.05); } }
+
+  /* Feed card stagger */
+  .feed-in{ animation:heroIn .6s var(--ease-out) both; }
+
+  /* Trust items counter-like pop */
+  .trust-item{ transition:background-color .3s; }
+  @media (hover:hover){ .trust-item:hover{ background:rgba(255,255,255,.03); } }
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+    .reveal{ opacity:1; transform:none; }
+    .ring-bar{ animation:none; stroke-dashoffset:72; }
+    .hero-in,.hero-title-in,.hero-media-in,.hero-media-in > img,.feed-in{ opacity:1 !important; transform:none !important; clip-path:none !important; }
+    .reveal[data-fx]{ transform:none !important; clip-path:none !important; }
+    .reveal[data-fx="clip"] img{ transform:none !important; }
+    .draw-line,.h-accent::after{ transform:none !important; }
+    .reveal:not(.in) .step-num{ transform:none; }
+    .marquee-track{ animation:none; }
+    .fx-card:hover{ transform:none; }
+    .parallax{ transform:none !important; }
+  }
+  [data-seminar][hidden]{ display:none !important; }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["LocalBusiness","SportsActivityLocation"],
+      "@id": "https://costgior.github.io/mrkillocutman/#business",
+      "name": "CUTMAN MR. KILLO",
+      "description": "Επαγγελματικές υπηρεσίες cutman και αγωνιστικού hand wrapping για Boxing, MMA, Kickboxing και Muay Thai.",
+      "url": "https://costgior.github.io/mrkillocutman/",
+      "telephone": "+306900000000",
+      "email": "info@apexcutman.gr",
+      "image": "https://costgior.github.io/mrkillocutman/media/web/og-cover.jpg",
+      "logo": "https://costgior.github.io/mrkillocutman/media/web/logo.png",
+      "address": { "@type": "PostalAddress", "addressLocality": "Αθήνα", "addressRegion": "Αττική", "addressCountry": "GR" },
+      "areaServed": [ { "@type": "Country", "name": "Ελλάδα" }, { "@type": "Place", "name": "Ευρώπη" } ],
+      "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "10:00", "closes": "21:00" }],
+      "sameAs": ["https://www.instagram.com/apexcutman"],
+      "knowsLanguage": ["el","en"]
+    },
+    {
+      "@type": "Service",
+      "serviceType": "Αγωνιστικό Hand Wrapping",
+      "provider": { "@id": "https://costgior.github.io/mrkillocutman/#business" },
+      "areaServed": "GR",
+      "description": "Δέσιμο χεριών με ιατρική γάζα και tape σύμφωνα με τους κανονισμούς κάθε ομοσπονδίας ή διοργάνωσης."
+    },
+    {
+      "@type": "Service",
+      "serviceType": "Υποστήριξη Γωνίας Cutman",
+      "provider": { "@id": "https://costgior.github.io/mrkillocutman/#business" },
+      "areaServed": "GR",
+      "description": "Έλεγχος αιμορραγιών και οιδημάτων ανάμεσα στους γύρους για Boxing, MMA, Kickboxing και Muay Thai."
+    },
+    {
+      "@type": "Service",
+      "serviceType": "Κάλυψη Fight Card για Promoters",
+      "provider": { "@id": "https://costgior.github.io/mrkillocutman/#business" },
+      "areaServed": "GR",
+      "description": "Συντονισμένη ομάδα cutmen για ολόκληρη κάρτα αγώνων."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Μπορώ να κλείσω μόνο αγωνιστικό hand wrapping χωρίς υποστήριξη γωνίας;", "acceptedAnswer": { "@type": "Answer", "text": "Ναι. Το hand wrapping διατίθεται ως αυτόνομη υπηρεσία, πριν τον έλεγχο γαντιών από τον επόπτη της διοργάνωσης." } },
+        { "@type": "Question", "name": "Καλύπτετε ερασιτεχνικούς, επαγγελματικούς και white-collar αγώνες;", "acceptedAnswer": { "@type": "Answer", "text": "Ναι. Το δέσιμο και τα υλικά προσαρμόζονται στους κανονισμούς της κάθε ομοσπονδίας ή διοργάνωσης." } },
+        { "@type": "Question", "name": "Πώς διαμορφώνεται το κόστος;", "acceptedAnswer": { "@type": "Answer", "text": "Ανάλογα με την υπηρεσία, τον αριθμό αθλητών ή αγώνων, την τοποθεσία και τη διάρκεια της βραδιάς. Στέλνουμε γραπτή προσφορά μετά το brief." } },
+        { "@type": "Question", "name": "Πόσο νωρίς πρέπει να γίνει η κράτηση;", "acceptedAnswer": { "@type": "Answer", "text": "Για μεμονωμένο αθλητή ιδανικά 2–3 εβδομάδες πριν. Για ολόκληρη fight card τουλάχιστον 4–6 εβδομάδες." } },
+        { "@type": "Question", "name": "Αντικαθιστά ο cutman τον γιατρό του αγώνα;", "acceptedAnswer": { "@type": "Answer", "text": "Όχι. Ο cutman δεν αντικαθιστά τον ringside γιατρό. Η απόφαση συνέχισης ή διακοπής ανήκει στον διαιτητή και τον γιατρό." } },
+        { "@type": "Question", "name": "Τι υλικά χρησιμοποιούνται;", "acceptedAnswer": { "@type": "Answer", "text": "Σφραγισμένη βαμβακερή γάζα, ιατρικό tape και μόνο ουσίες που επιτρέπει η αρμόδια επιτροπή. Τα υλικά ελέγχονται πριν τον αγώνα." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body class="antialiased">
+<div id="progress" aria-hidden="true"></div>
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] btn btn-primary" data-i18n="skip">Μετάβαση στο περιεχόμενο</a>
+
+<!-- ============ 1. HEADER ============ -->
+<header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-transparent">
+  <div class="mx-auto max-w-site px-5 lg:px-8 h-[72px] flex items-center justify-between gap-4">
+    <a href="#top" class="flex items-center gap-3 shrink-0" aria-label="CUTMAN MR. KILLO — αρχική">
+      <img src="media/web/emblem.png" width="40" height="42" alt="" class="w-10 h-auto">
+      <span class="leading-none">
+        <span class="block font-display font-black text-[1.35rem] tracking-wide">CUTMAN</span>
+        <span class="block num text-[.62rem] tracking-[.28em] text-steel mt-0.5">MR. KILLO</span>
+      </span>
+    </a>
+
+    <nav aria-label="Κύρια πλοήγηση" class="hidden xl:block">
+      <ul class="flex items-center gap-6">
+        <li><a class="nav-link" href="#services" data-i18n="nav.services">Υπηρεσίες</a></li>
+        <li><a class="nav-link" href="#brief" data-i18n="nav.promoters">Για Promoters</a></li>
+        <li><a class="nav-link" href="#process" data-i18n="nav.process">Διαδικασία</a></li>
+        <li><a class="nav-link" href="#cutman" data-i18n="nav.cutman">Ο Cutman</a></li>
+        <li data-seminar><a class="nav-link" href="#seminars" data-i18n="nav.seminars">Σεμινάρια</a></li>
+        <li><a class="nav-link" href="#events-greece" data-i18n="nav.events">Events</a></li>
+        <li><a class="nav-link" href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <div class="flex hairline rounded overflow-hidden" role="group" aria-label="Γλώσσα / Language">
+        <button type="button" class="lang-btn" data-lang="el" aria-pressed="true" lang="el">GR</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <a href="#booking" class="btn btn-primary hidden sm:inline-flex whitespace-nowrap !min-h-[42px] !py-2 !px-4 text-sm" data-i18n="cta.book">Κλείσε Ημερομηνία</a>
+      <button id="menu-btn" type="button" class="xl:hidden inline-flex items-center justify-center w-11 h-11 hairline rounded" aria-expanded="false" aria-controls="mobile-nav" aria-label="Άνοιγμα μενού">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="i-open" d="M4 7h16M4 12h16M4 17h16"/><path class="i-close hidden" d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" class="xl:hidden absolute inset-x-0 top-[72px] bg-ink-950/95 backdrop-blur border-b border-white/10">
+    <nav aria-label="Πλοήγηση κινητού" class="mx-auto max-w-site px-5 py-4">
+      <ul class="divide-y divide-white/5">
+        <li><a class="flex justify-between py-3.5 font-semibold" href="#services"><span data-i18n="nav.services">Υπηρεσίες</span><span class="num text-steel text-xs">01</span></a></li>
+        <li><a class="flex justify-between py-3.5 font-semibold" href="#brief"><span data-i18n="nav.promoters">Για Promoters</span><span class="num text-steel text-xs">02</span></a></li>
+        <li><a class="flex justify-between py-3.5 font-semibold" href="#process"><span data-i18n="nav.process">Διαδικασία</span><span class="num text-steel text-xs">03</span></a></li>
+        <li><a class="flex justify-between py-3.5 font-semibold" href="#cutman"><span data-i18n="nav.cutman">Ο Cutman</span><span class="num text-steel text-xs">04</span></a></li>
+        <li data-seminar><a class="flex justify-between py-3.5 font-semibold" href="#seminars"><span data-i18n="nav.seminars">Σεμινάρια</span><span class="num text-steel text-xs">05</span></a></li>
+        <li><a class="flex justify-between py-3.5 font-semibold" href="#immaf-news"><span data-i18n="nav.news">Νέα IMMAF</span><span class="num text-steel text-xs">06</span></a></li>
+        <li><a class="flex justify-between py-3.5 font-semibold" href="#events-greece"><span data-i18n="nav.eventsgr">MMA Events Ελλάδα</span><span class="num text-steel text-xs">07</span></a></li>
+        <li><a class="flex justify-between py-3.5 font-semibold" href="#faq"><span>FAQ</span><span class="num text-steel text-xs">08</span></a></li>
+      </ul>
+      <a href="#booking" class="btn btn-primary w-full mt-4" data-i18n="cta.book">Κλείσε Ημερομηνία</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 2. HERO ============ -->
+<section id="top" class="relative pt-[112px] lg:pt-[136px] pb-10 overflow-hidden" aria-labelledby="hero-title">
+  <div class="grid-bg absolute inset-0 pointer-events-none parallax" data-parallax="0.15" aria-hidden="true"></div>
+  <div class="absolute -top-40 right-[-10%] w-[640px] h-[640px] rounded-full bg-blood-600/10 blur-3xl pointer-events-none glow-drift" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-site px-5 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <div class="lg:col-span-7">
+      <p class="eyebrow flex items-center gap-3 hero-in">
+        <span class="inline-block w-2 h-2 bg-blood-600" aria-hidden="true"></span>
+        <span data-i18n="hero.eyebrow">Cutman & Hand Wrapping · Αθήνα — Ελλάδα — Εξωτερικό</span>
+      </p>
+      <h1 id="hero-title" class="h-display text-[3.4rem] sm:text-[4.6rem] lg:text-[5.6rem] mt-5 hero-title-in" data-i18n="hero.title">
+        Η προστασία του αθλητή ξεκινά <span class="text-blood-500">πριν το πρώτο καμπανάκι</span>
+      </h1>
+      <p class="mt-6 text-lg text-[#C9D2DE] prose-c leading-relaxed hero-in" style="animation-delay:.35s" data-i18n="hero.sub">
+        Αγωνιστικό hand wrapping με γάζα & tape και διαχείριση αιμορραγιών και οιδημάτων στη γωνία — για <strong class="text-gauze font-semibold">Boxing, MMA, Kickboxing & Muay Thai</strong>. Για μεμονωμένους αθλητές και για ολόκληρες fight cards.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3 hero-in" style="animation-delay:.5s">
+        <a href="#booking" class="btn btn-primary">
+          <span data-i18n="cta.availability">Ζήτησε Διαθεσιμότητα</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="https://wa.me/306900000000" target="_blank" rel="noopener" class="btn btn-wa" data-wa-link>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>
+          <span data-i18n="cta.wa">Άμεση επικοινωνία στο WhatsApp</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Hero visual -->
+    <div class="lg:col-span-5 parallax" data-parallax="-0.06">
+      <figure class="ph ph-fade aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] hero-media-in">
+        <img src="media/web/hero-wrapping.webp" width="720" height="889" alt="Ο cutman δένει με γάζα και tape το χέρι μποξέρ στα αποδυτήρια πριν τον αγώνα" fetchpriority="high" class="object-[50%_35%]">
+        <figcaption>
+          <div class="card !bg-ink-950/85 backdrop-blur p-4 flex items-center gap-4 hero-in" style="animation-delay:1.1s">
+            <svg viewBox="0 0 100 100" width="64" height="64" class="shrink-0" role="img" aria-label="Χρονόμετρο διαλείμματος 60 δευτερολέπτων">
+              <circle cx="50" cy="50" r="46" fill="none" stroke-width="6" class="ring-track"/>
+              <circle cx="50" cy="50" r="46" fill="none" stroke-width="6" class="ring-bar" style="stroke-dasharray:289"/>
+              <text x="50" y="57" text-anchor="middle" fill="#F3F4F6" font-family="JetBrains Mono" font-weight="700" font-size="22">60s</text>
+            </svg>
+            <div>
+              <p class="num text-[.7rem] tracking-[.14em] text-steel uppercase" data-i18n="hero.card.k">Διάλειμμα γύρου</p>
+              <p class="font-bold leading-snug mt-1" data-i18n="hero.card.v">Πίεση, ψύξη, καθαρή ορατότητα. Σε 60 δευτερόλεπτα.</p>
+            </div>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- Trust bar -->
+  <div class="relative mx-auto max-w-site px-5 lg:px-8 mt-14 lg:mt-20">
+    <ul class="grid grid-cols-2 lg:grid-cols-4 hairline rounded-md overflow-hidden bg-ink-900/60" aria-label="Βασικά στοιχεία">
+      <li class="trust-item reveal p-5 border-white/[.08] border-r border-b lg:border-b-0">
+        <p class="num text-blood-500 text-sm font-bold">100%</p>
+        <p class="mt-1.5 font-semibold text-sm leading-snug" data-i18n="trust.1">Βαμβακερή ιατρική γάζα, σφραγισμένη</p>
+      </li>
+      <li class="trust-item reveal p-5 border-white/[.08] border-b lg:border-b-0 lg:border-r">
+        <p class="num text-blood-500 text-sm font-bold">REG</p>
+        <p class="mt-1.5 font-semibold text-sm leading-snug" data-i18n="trust.2">Συμμόρφωση με κανονισμούς ομοσπονδιών</p>
+      </li>
+      <li class="trust-item reveal p-5 border-white/[.08] border-r">
+        <p class="num text-blood-500 text-sm font-bold">1 → 20+</p>
+        <p class="mt-1.5 font-semibold text-sm leading-snug" data-i18n="trust.3">Από έναν αθλητή έως full fight card</p>
+      </li>
+      <li class="trust-item reveal p-5">
+        <p class="num text-blood-500 text-sm font-bold">GR / EU</p>
+        <p class="mt-1.5 font-semibold text-sm leading-snug" data-i18n="trust.4">Αθήνα, όλη η Ελλάδα & εξωτερικό</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<div class="marquee border-y border-white/[.06] bg-ink-900/60 py-4" aria-hidden="true">
+  <div class="marquee-track font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-wide text-white/80"><div class="flex"><span class="flex items-center gap-8 pr-8"><span>BOXING</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="3.5" width="3" height="10" fill="#DC2626"/><rect y="3.5" width="10" height="3" fill="#F3F4F6"/></svg></span><span class="flex items-center gap-8 pr-8"><span>MMA</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="3.5" width="3" height="10" fill="#DC2626"/><rect y="3.5" width="10" height="3" fill="#F3F4F6"/></svg></span><span class="flex items-center gap-8 pr-8"><span>KICKBOXING</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="3.5" width="3" height="10" fill="#DC2626"/><rect y="3.5" width="10" height="3" fill="#F3F4F6"/></svg></span><span class="flex items-center gap-8 pr-8"><span>MUAY THAI</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="3.5" width="3" height="10" fill="#DC2626"/><rect y="3.5" width="10" height="3" fill="#F3F4F6"/></svg></span><span class="flex items-center gap-8 pr-8"><span>HAND WRAPPING</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="3.5" width="3" height="10" fill="#DC2626"/><rect y="3.5" width="10" height="3" fill="#F3F4F6"/></svg></span><span class="flex items-center gap-8 pr-8"><span>CUT CONTROL</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="3.5" width="3" height="10" fill="#DC2626"/><rect y="3.5" width="10" height="3" fill="#F3F4F6"/></svg></span><span class="flex items-center gap-8 pr-8"><span>ENSWELL</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="3.5" width="3" height="10" fill="#DC2626"/><rect y="3.5" width="10" height="3" fill="#F3F4F6"/></svg></span><span class="flex items-center gap-8 pr-8"><span>FIGHT NIGHT</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="3.5" width="3" height="10" fill="#DC2626"/><rect y="3.5" width="10" height="3" fill="#F3F4F6"/></svg></span></div><div class="flex"><span class="flex items-center gap-8 pr-8"><span>BOXING</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="3.5" width="3" height="10" fill="#DC2626"/><rect y="3.5" width="10" height="3" fill="#F3F4F6"/></svg></span><span class="flex items-center gap-8 pr-8"><span>MMA</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="3.5" width="3" height="10" fill="#DC2626"/><rect y="3.5" width="10" height="3" fill="#F3F4F6"/></svg></span><span class="flex items-center gap-8 pr-8"><span>KICKBOXING</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="3.5" width="3" height="10" fill="#DC2626"/><rect y="3.5" width="10" height="3" fill="#F3F4F6"/></svg></span><span class="flex items-center gap-8 pr-8"><span>MUAY THAI</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="3.5" width="3" height="10" fill="#DC2626"/><rect y="3.5" width="10" height="3" fill="#F3F4F6"/></svg></span><span class="flex items-center gap-8 pr-8"><span>HAND WRAPPING</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="3.5" width="3" height="10" fill="#DC2626"/><rect y="3.5" width="10" height="3" fill="#F3F4F6"/></svg></span><span class="flex items-center gap-8 pr-8"><span>CUT CONTROL</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="3.5" width="3" height="10" fill="#DC2626"/><rect y="3.5" width="10" height="3" fill="#F3F4F6"/></svg></span><span class="flex items-center gap-8 pr-8"><span>ENSWELL</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="3.5" width="3" height="10" fill="#DC2626"/><rect y="3.5" width="10" height="3" fill="#F3F4F6"/></svg></span><span class="flex items-center gap-8 pr-8"><span>FIGHT NIGHT</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="3.5" width="3" height="10" fill="#DC2626"/><rect y="3.5" width="10" height="3" fill="#F3F4F6"/></svg></span></div></div>
+</div>
+
+<!-- ============ 3. SERVICES ============ -->
+<section id="services" class="py-20 lg:py-28" aria-labelledby="services-title">
+  <div class="mx-auto max-w-site px-5 lg:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+      <div>
+        <p class="eyebrow reveal" data-i18n="svc.eyebrow">01 — Υπηρεσίες</p>
+        <h2 id="services-title" class="h-display text-5xl sm:text-6xl mt-3 reveal h-accent" data-i18n="svc.title">Τι αναλαμβάνουμε</h2>
+      </div>
+      <p class="text-[#C9D2DE] prose-c lg:max-w-md reveal" data-i18n="svc.lead">Κάθε υπηρεσία κλείνεται ξεχωριστά ή σε συνδυασμό. Τα υλικά και η τεχνική ακολουθούν πάντα τους κανονισμούς της συγκεκριμένης διοργάνωσης.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4" id="svc-grid">
+      <!-- 01 -->
+      <article class="card fx-card p-6 flex flex-col reveal group">
+        <div class="flex items-center justify-between">
+          <span class="num text-xs font-bold px-2 py-1 hairline rounded text-steel">01</span>
+          <svg class="fx-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="1.6" aria-hidden="true"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10m0-5.5a1.5 1.5 0 0 1 3 0V10m0-4a1.5 1.5 0 0 1 3 0v5m0-2.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.5L4 15"/><path d="M7 14h10M7.5 17h9" opacity=".6"/></svg>
+        </div>
+        <h3 class="font-display font-extrabold text-[1.9rem] uppercase leading-none mt-6" data-i18n="svc.1.t">Αγωνιστικό Hand Wrapping</h3>
+        <p class="num text-[.7rem] tracking-widest text-blood-500 mt-2 uppercase">Gauze & Tape</p>
+        <p class="mt-4 text-[.95rem] text-[#C2CBD8] leading-relaxed" data-i18n="svc.1.d">Δέσιμο χεριών με ιατρική γάζα και tape, προσαρμοσμένο στο μέγεθος γαντιών, στο στυλ του αθλητή και στους κανονισμούς της ομοσπονδίας. Επαγγελματικοί, ερασιτεχνικοί και white-collar αγώνες.</p>
+        <p class="mt-auto pt-6 text-sm font-semibold text-gauze flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="svc.1.n">Διαθέσιμο και μεμονωμένα</span></p>
+      </article>
+      <!-- 02 -->
+      <article class="card fx-card p-6 flex flex-col reveal group">
+        <div class="flex items-center justify-between">
+          <span class="num text-xs font-bold px-2 py-1 hairline rounded text-steel">02</span>
+          <svg class="fx-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2h5M12 2v3"/></svg>
+        </div>
+        <h3 class="font-display font-extrabold text-[1.9rem] uppercase leading-none mt-6" data-i18n="svc.2.t">Υποστήριξη Γωνίας</h3>
+        <p class="num text-[.7rem] tracking-widest text-blood-500 mt-2 uppercase">Fight-Night Cutman</p>
+        <p class="mt-4 text-[.95rem] text-[#C2CBD8] leading-relaxed" data-i18n="svc.2.d">Επέμβαση στα 60 δευτερόλεπτα ανάμεσα στους γύρους: έλεγχος αιμορραγιών, περιορισμός οιδημάτων και αιματωμάτων με enswell, βαζελίνη και εγκεκριμένα αιμοστατικά — ώστε ο αθλητής να κρατά ορατότητα και ψυχραιμία.</p>
+        <p class="mt-auto pt-6 text-sm font-semibold text-gauze flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="svc.2.n">Περιλαμβάνει hand wrapping</span></p>
+      </article>
+      <!-- 03 -->
+      <article class="card fx-card p-6 flex flex-col reveal group">
+        <div class="flex items-center justify-between">
+          <span class="num text-xs font-bold px-2 py-1 hairline rounded text-steel">03</span>
+          <svg class="fx-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="1.5"/><path d="M3 9h18M8 2v4M16 2v4M7 13h4M7 17h7"/></svg>
+        </div>
+        <h3 class="font-display font-extrabold text-[1.9rem] uppercase leading-none mt-6" data-i18n="svc.3.t">Κάλυψη Διοργανώσεων</h3>
+        <p class="num text-[.7rem] tracking-widest text-blood-500 mt-2 uppercase">Promoters & Full Cards</p>
+        <p class="mt-4 text-[.95rem] text-[#C2CBD8] leading-relaxed" data-i18n="svc.3.d">Συντονισμένη ομάδα cutmen για ολόκληρη την κάρτα. Χρονοδιάγραμμα αποδυτηρίων, έλεγχος επιτρεπόμενων υλικών και ομαλή ροή μέχρι το πρώτο καμπανάκι — και μετά το τελευταίο.</p>
+        <p class="mt-auto pt-6 text-sm font-semibold text-gauze flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="svc.3.n">Ένας υπεύθυνος επικοινωνίας</span></p>
+      </article>
+      <!-- 04 (Σεμινάρια) -->
+      <article class="card fx-card p-6 flex flex-col reveal group" data-seminar>
+        <div class="flex items-center justify-between">
+          <span class="num text-xs font-bold px-2 py-1 hairline rounded text-steel">04</span>
+          <svg class="fx-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="1.6" aria-hidden="true"><path d="M2 8.5 12 4l10 4.5L12 13 2 8.5Z"/><path d="M6 10.5V16c2 2 10 2 12 0v-5.5M22 8.5V14"/></svg>
+        </div>
+        <h3 class="font-display font-extrabold text-[1.9rem] uppercase leading-none mt-6" data-i18n="svc.4.t">Σεμινάρια</h3>
+        <p class="num text-[.7rem] tracking-widest text-blood-500 mt-2 uppercase">Cutman & Hand Wrapping</p>
+        <p class="mt-4 text-[.95rem] text-[#C2CBD8] leading-relaxed" data-i18n="svc.4.d">Πρακτική εκπαίδευση για προπονητές, αθλητές και cornermen. Τεχνική δεσίματος ανά κανονισμό, υγιεινή γωνίας και βασική διαχείριση τραυμάτων. Βεβαίωση παρακολούθησης.</p>
+        <p class="mt-auto pt-6 text-sm font-semibold text-gauze flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="svc.4.n">Περιορισμένες θέσεις</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. TABS — BRIEF ============ -->
+<section id="brief" class="py-20 lg:py-28 bg-ink-900 border-y border-white/[.06]" aria-labelledby="brief-title">
+  <div class="mx-auto max-w-site px-5 lg:px-8 grid lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-4">
+      <p class="eyebrow reveal" data-i18n="brief.eyebrow">02 — Πριν τον αγώνα</p>
+      <h2 id="brief-title" class="h-display text-5xl sm:text-6xl mt-3 reveal h-accent" data-i18n="brief.title">Τι χρειαζόμαστε από εσάς</h2>
+      <p class="mt-5 text-[#C9D2DE] reveal" data-i18n="brief.lead">Ένα πλήρες brief σημαίνει σωστά υλικά, σωστή ώρα στα αποδυτήρια και καμία έκπληξη στον έλεγχο γαντιών. Επιλέξτε τον ρόλο σας.</p>
+      <figure class="ph ph-fade aspect-[4/5] mt-8 reveal hidden lg:block" data-fx="clip">
+        <img src="media/web/cage-cut-check-sm.webp" width="700" height="856" alt="Έλεγχος προσώπου μαχητή MMA από τον cutman δίπλα στο κλουβί του Cage Survivor" loading="lazy" class="object-[50%_70%]">
+        <figcaption><p class="num text-[.7rem] tracking-[.14em] text-steel uppercase" data-i18n="brief.fig">Cage Survivor · Cageside</p></figcaption>
+      </figure>
+    </div>
+
+    <div class="lg:col-span-8 reveal">
+      <div role="tablist" aria-label="Επιλογή ρόλου" class="grid grid-cols-2 border-b border-white/10">
+        <button role="tab" id="tab-athlete" aria-selected="true" aria-controls="panel-athlete" tabindex="0" class="tab">
+          <span class="num text-[.7rem] text-steel block">A</span><span data-i18n="tab.a">Αθλητής / Προπονητής</span>
+        </button>
+        <button role="tab" id="tab-promoter" aria-selected="false" aria-controls="panel-promoter" tabindex="-1" class="tab">
+          <span class="num text-[.7rem] text-steel block">B</span><span data-i18n="tab.b">Promoter / Διοργανωτής</span>
+        </button>
+      </div>
+
+      <div id="panel-athlete" role="tabpanel" aria-labelledby="tab-athlete" tabindex="0" class="pt-8">
+        <ol class="grid sm:grid-cols-2 gap-3">
+          <li class="card fx-card p-4 flex gap-4"><span class="num text-blood-500 font-bold text-sm pt-0.5">01</span><div><p class="font-bold" data-i18n="a.1.t">Ημερομηνία & διοργάνωση</p><p class="text-sm text-[#A9B5C6] mt-1" data-i18n="a.1.d">Όνομα event, πόλη, venue και ομοσπονδία/επιτροπή.</p></div></li>
+          <li class="card fx-card p-4 flex gap-4"><span class="num text-blood-500 font-bold text-sm pt-0.5">02</span><div><p class="font-bold" data-i18n="a.2.t">Μέγεθος γαντιών</p><p class="text-sm text-[#A9B5C6] mt-1" data-i18n="a.2.d">Ουγκιές (8/10/12 oz) ή γάντια MMA — καθορίζει το πάχος του δεσίματος.</p></div></li>
+          <li class="card fx-card p-4 flex gap-4"><span class="num text-blood-500 font-bold text-sm pt-0.5">03</span><div><p class="font-bold" data-i18n="a.3.t">Σύνθεση γωνίας</p><p class="text-sm text-[#A9B5C6] mt-1" data-i18n="a.3.d">Ποιος είναι chief second και πόσα άτομα επιτρέπονται στη γωνία.</p></div></li>
+          <li class="card fx-card p-4 flex gap-4"><span class="num text-blood-500 font-bold text-sm pt-0.5">04</span><div><p class="font-bold" data-i18n="a.4.t">Wrapping ή πλήρης γωνία</p><p class="text-sm text-[#A9B5C6] mt-1" data-i18n="a.4.d">Μόνο δέσιμο χεριών ή παρουσία cutman σε όλους τους γύρους.</p></div></li>
+          <li class="card fx-card p-4 flex gap-4"><span class="num text-blood-500 font-bold text-sm pt-0.5">05</span><div><p class="font-bold" data-i18n="a.5.t">Ώρα ελέγχου & ζύγισης</p><p class="text-sm text-[#A9B5C6] mt-1" data-i18n="a.5.d">Ώρα ελέγχου γαντιών/δεσίματος από τον επόπτη και εκτιμώμενη ώρα αγώνα.</p></div></li>
+          <li class="card fx-card p-4 flex gap-4"><span class="num text-blood-500 font-bold text-sm pt-0.5">06</span><div><p class="font-bold" data-i18n="a.6.t">Ιστορικό τραυματισμών</p><p class="text-sm text-[#A9B5C6] mt-1" data-i18n="a.6.d">Πρόσφατα κοψίματα, ουλές ή τραυματισμοί χεριών που πρέπει να γνωρίζουμε.</p></div></li>
+        </ol>
+        <a href="#booking" class="btn btn-primary mt-8" data-role-preset="athlete" data-i18n="tab.a.cta">Στείλε brief αθλητή</a>
+      </div>
+
+      <div id="panel-promoter" role="tabpanel" aria-labelledby="tab-promoter" tabindex="0" class="pt-8" hidden>
+        <ol class="grid sm:grid-cols-2 gap-3">
+          <li class="card fx-card p-4 flex gap-4"><span class="num text-blood-500 font-bold text-sm pt-0.5">01</span><div><p class="font-bold" data-i18n="p.1.t">Αριθμός αγώνων</p><p class="text-sm text-[#A9B5C6] mt-1" data-i18n="p.1.d">Σύνολο fight card, αθλήματα και κατηγορίες (pro / amateur / white-collar).</p></div></li>
+          <li class="card fx-card p-4 flex gap-4"><span class="num text-blood-500 font-bold text-sm pt-0.5">02</span><div><p class="font-bold" data-i18n="p.2.t">Running order & ώρες</p><p class="text-sm text-[#A9B5C6] mt-1" data-i18n="p.2.d">Σειρά αγώνων, ώρα έναρξης, main event και πιθανά διαλείμματα.</p></div></li>
+          <li class="card fx-card p-4 flex gap-4"><span class="num text-blood-500 font-bold text-sm pt-0.5">03</span><div><p class="font-bold" data-i18n="p.3.t">Κανονισμοί υλικών</p><p class="text-sm text-[#A9B5C6] mt-1" data-i18n="p.3.d">Επιτρεπόμενα μέτρα γάζας/tape και αιμοστατικά από την επιτροπή ή ομοσπονδία.</p></div></li>
+          <li class="card fx-card p-4 flex gap-4"><span class="num text-blood-500 font-bold text-sm pt-0.5">04</span><div><p class="font-bold" data-i18n="p.4.t">Διαπιστεύσεις & πρόσβαση</p><p class="text-sm text-[#A9B5C6] mt-1" data-i18n="p.4.d">Accreditation, πρόσβαση στα αποδυτήρια και στη γωνία, χώρος προετοιμασίας.</p></div></li>
+          <li class="card fx-card p-4 flex gap-4"><span class="num text-blood-500 font-bold text-sm pt-0.5">05</span><div><p class="font-bold" data-i18n="p.5.t">Αριθμός cutmen</p><p class="text-sm text-[#A9B5C6] mt-1" data-i18n="p.5.d">Ανά γωνία ή ουδέτεροι cutmen — το προτείνουμε με βάση την κάρτα.</p></div></li>
+          <li class="card fx-card p-4 flex gap-4"><span class="num text-blood-500 font-bold text-sm pt-0.5">06</span><div><p class="font-bold" data-i18n="p.6.t">Ιατρική κάλυψη</p><p class="text-sm text-[#A9B5C6] mt-1" data-i18n="p.6.d">Στοιχεία ringside γιατρού και ασθενοφόρου για συντονισμό τη βραδιά του αγώνα.</p></div></li>
+        </ol>
+        <a href="#booking" class="btn btn-primary mt-8" data-role-preset="promoter" data-i18n="tab.b.cta">Στείλε brief διοργάνωσης</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. PROCESS ============ -->
+<section id="process" class="py-20 lg:py-28" aria-labelledby="process-title">
+  <div class="mx-auto max-w-site px-5 lg:px-8">
+    <p class="eyebrow reveal" data-i18n="proc.eyebrow">03 — Διαδικασία</p>
+    <h2 id="process-title" class="h-display text-5xl sm:text-6xl mt-3 reveal h-accent" data-i18n="proc.title">Πώς δουλεύουμε</h2>
+
+    <ol class="relative mt-14 grid md:grid-cols-2 lg:grid-cols-4 gap-y-10 gap-x-6">
+      <div class="draw-line hidden lg:block absolute top-[22px] left-0 right-0 h-px bg-gradient-to-r from-blood-600 via-white/15 to-white/5" aria-hidden="true"></div>
+      <li class="relative reveal">
+        <span class="step-num relative z-10 inline-flex items-center justify-center w-11 h-11 rounded bg-blood-600 num font-bold">01</span>
+        <h3 class="mt-5 text-xl font-extrabold" data-i18n="proc.1.t">Brief & κανονισμοί</h3>
+        <p class="mt-2 text-[#B4C0D0] text-[.95rem] leading-relaxed" data-i18n="proc.1.d">Μας στέλνετε τη φόρμα ή μήνυμα στο WhatsApp με τα στοιχεία του αγώνα και τους κανονισμούς της διοργάνωσης.</p>
+      </li>
+      <li class="relative reveal">
+        <span class="step-num relative z-10 inline-flex items-center justify-center w-11 h-11 rounded bg-ink-800 hairline num font-bold">02</span>
+        <h3 class="mt-5 text-xl font-extrabold" data-i18n="proc.2.t">Πλάνο, υλικά & κόστος</h3>
+        <p class="mt-2 text-[#B4C0D0] text-[.95rem] leading-relaxed" data-i18n="proc.2.d">Επιβεβαιώνουμε γραπτώς διαθεσιμότητα, υλικά, ώρες άφιξης και τελικό κόστος. Χωρίς κρυφές χρεώσεις.</p>
+      </li>
+      <li class="relative reveal">
+        <span class="step-num relative z-10 inline-flex items-center justify-center w-11 h-11 rounded bg-ink-800 hairline num font-bold">03</span>
+        <h3 class="mt-5 text-xl font-extrabold" data-i18n="proc.3.t">Αποδυτήρια & επιθεώρηση</h3>
+        <p class="mt-2 text-[#B4C0D0] text-[.95rem] leading-relaxed" data-i18n="proc.3.d">Άφιξη νωρίς, δέσιμο χεριών, υπογραφή από τον επόπτη και έλεγχος όλου του εξοπλισμού γωνίας.</p>
+      </li>
+      <li class="relative reveal">
+        <span class="step-num relative z-10 inline-flex items-center justify-center w-11 h-11 rounded bg-ink-800 hairline num font-bold">04</span>
+        <h3 class="mt-5 text-xl font-extrabold" data-i18n="proc.4.t">Γωνία & post-fight care</h3>
+        <p class="mt-2 text-[#B4C0D0] text-[.95rem] leading-relaxed" data-i18n="proc.4.d">Παρουσία σε κάθε διάλειμμα, ασφαλής αφαίρεση δεσίματος και παράδοση του αθλητή στον γιατρό όπου χρειάζεται.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery" class="py-20 lg:py-28" aria-labelledby="gallery-title">
+  <div class="mx-auto max-w-site px-5 lg:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="eyebrow reveal" data-i18n="gal.eyebrow">Από τη γωνία</p>
+        <h2 id="gallery-title" class="h-display text-5xl sm:text-6xl mt-3 reveal h-accent" data-i18n="gal.title">Αποδυτήρια, ρινγκ, κλουβί</h2>
+      </div>
+      <p class="text-[#C9D2DE] prose-c lg:max-w-md reveal" data-i18n="gal.lead">Πραγματικές στιγμές από αγώνες και εκπαιδεύσεις: δέσιμο χεριών, έλεγχος πριν την είσοδο και δουλειά στη γωνία.</p>
+    </div>
+    <ul class="columns-2 lg:columns-3 gap-3">
+      <li class="mb-3 break-inside-avoid reveal g-item" data-fx="scale">
+        <button type="button" class="group relative block w-full g-fade" data-lightbox="0" aria-label="Μεγέθυνση: Γωνία ρινγκ · Fight night">
+          <img src="media/web/ring-corner-sm.webp" data-full="media/web/ring-corner.webp" width="696" height="700" alt="Ο cutman στη γωνία του ρινγκ ανάμεσα στους γύρους, σε βραδιά πυγμαχίας" loading="lazy" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
+          <span class="absolute inset-x-0 bottom-1 px-3 text-center text-sm font-semibold text-gauze [text-shadow:0_1px_8px_rgba(0,0,0,.9)]" data-i18n="g.1">Γωνία ρινγκ · Fight night</span>
+        </button>
+      </li>
+      <li class="mb-3 break-inside-avoid reveal g-item" data-fx="scale">
+        <button type="button" class="group relative block w-full g-fade" data-lightbox="1" aria-label="Μεγέθυνση: Cage Survivor · Έλεγχος πριν την είσοδο">
+          <img src="media/web/cage-cut-check-sm.webp" data-full="media/web/cage-cut-check.webp" width="573" height="700" alt="Έλεγχος προσώπου μαχητή MMA δίπλα στο κλουβί" loading="lazy" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
+          <span class="absolute inset-x-0 bottom-1 px-3 text-center text-sm font-semibold text-gauze [text-shadow:0_1px_8px_rgba(0,0,0,.9)]" data-i18n="g.2">Cage Survivor · Έλεγχος πριν την είσοδο</span>
+        </button>
+      </li>
+      <li class="mb-3 break-inside-avoid reveal g-item" data-fx="scale">
+        <button type="button" class="group relative block w-full g-fade" data-lightbox="2" aria-label="Μεγέθυνση: Δέσιμο υπογεγραμμένο από τον επόπτη">
+          <img src="media/web/wrapped-hands-sm.webp" data-full="media/web/wrapped-hands.webp" width="700" height="527" alt="Ολοκληρωμένο αγωνιστικό δέσιμο χεριών με γάζα και tape, υπογεγραμμένο από τον επόπτη" loading="lazy" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
+          <span class="absolute inset-x-0 bottom-1 px-3 text-center text-sm font-semibold text-gauze [text-shadow:0_1px_8px_rgba(0,0,0,.9)]" data-i18n="g.3">Δέσιμο υπογεγραμμένο από τον επόπτη</span>
+        </button>
+      </li>
+      <li class="mb-3 break-inside-avoid reveal g-item" data-fx="scale">
+        <button type="button" class="group relative block w-full g-fade" data-lightbox="3" aria-label="Μεγέθυνση: Αποδυτήρια · Hand wrapping">
+          <img src="media/web/hero-wrapping-sm.webp" data-full="media/web/hero-wrapping.webp" width="567" height="700" alt="Δέσιμο χεριών μποξέρ στα αποδυτήρια" loading="lazy" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
+          <span class="absolute inset-x-0 bottom-1 px-3 text-center text-sm font-semibold text-gauze [text-shadow:0_1px_8px_rgba(0,0,0,.9)]" data-i18n="g.4">Αποδυτήρια · Hand wrapping</span>
+        </button>
+      </li>
+      <li class="mb-3 break-inside-avoid reveal g-item" data-fx="scale">
+        <button type="button" class="group relative block w-full g-fade" data-lightbox="4" aria-label="Μεγέθυνση: Προετοιμασία υλικών">
+          <img src="media/web/cutman-prep-sm.webp" data-full="media/web/cutman-prep.webp" width="527" height="700" alt="Προετοιμασία γάζας στα αποδυτήρια" loading="lazy" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
+          <span class="absolute inset-x-0 bottom-1 px-3 text-center text-sm font-semibold text-gauze [text-shadow:0_1px_8px_rgba(0,0,0,.9)]" data-i18n="g.5">Προετοιμασία υλικών</span>
+        </button>
+      </li>
+      <li class="mb-3 break-inside-avoid reveal g-item" data-fx="scale">
+        <button type="button" class="group relative block w-full g-fade" data-lightbox="5" aria-label="Μεγέθυνση: Tape πάνω από τη γάζα">
+          <img src="media/web/seminar-wrap-sm.webp" data-full="media/web/seminar-wrap.webp" width="525" height="700" alt="Ο cutman περνά tape στο χέρι αθλητή" loading="lazy" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
+          <span class="absolute inset-x-0 bottom-1 px-3 text-center text-sm font-semibold text-gauze [text-shadow:0_1px_8px_rgba(0,0,0,.9)]" data-i18n="g.6">Tape πάνω από τη γάζα</span>
+        </button>
+      </li>
+      <li class="mb-3 break-inside-avoid reveal g-item" data-fx="scale">
+        <button type="button" class="group relative block w-full g-fade" data-lightbox="6" aria-label="Μεγέθυνση: Βάση γάζας">
+          <img src="media/web/seminar-gauze-sm.webp" data-full="media/web/seminar-gauze.webp" width="525" height="700" alt="Τοποθέτηση γάζας σε χέρι αθλητή" loading="lazy" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
+          <span class="absolute inset-x-0 bottom-1 px-3 text-center text-sm font-semibold text-gauze [text-shadow:0_1px_8px_rgba(0,0,0,.9)]" data-i18n="g.7">Βάση γάζας</span>
+        </button>
+      </li>
+      <li class="mb-3 break-inside-avoid reveal g-item" data-fx="scale">
+        <button type="button" class="group relative block w-full g-fade" data-lightbox="7" aria-label="Μεγέθυνση: Στήριξη καρπού">
+          <img src="media/web/seminar-tape-sm.webp" data-full="media/web/seminar-tape.webp" width="678" height="700" alt="Τεχνική tape στον καρπό" loading="lazy" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
+          <span class="absolute inset-x-0 bottom-1 px-3 text-center text-sm font-semibold text-gauze [text-shadow:0_1px_8px_rgba(0,0,0,.9)]" data-i18n="g.8">Στήριξη καρπού</span>
+        </button>
+      </li>
+      <li class="mb-3 break-inside-avoid reveal g-item" data-fx="scale">
+        <button type="button" class="group relative block w-full g-fade" data-lightbox="8" aria-label="Μεγέθυνση: Πρακτική εκπαίδευση">
+          <img src="media/web/seminar-table-sm.webp" data-full="media/web/seminar-table.webp" width="525" height="700" alt="Πάγκος εργασίας με ρολά tape και γάζα" loading="lazy" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
+          <span class="absolute inset-x-0 bottom-1 px-3 text-center text-sm font-semibold text-gauze [text-shadow:0_1px_8px_rgba(0,0,0,.9)]" data-i18n="g.9">Πρακτική εκπαίδευση</span>
+        </button>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<dialog id="lightbox" aria-label="Προβολή φωτογραφίας" class="!w-[min(1100px,calc(100vw-1.5rem))] !max-w-none !max-h-[94dvh] !bg-ink-950">
+  <div class="relative">
+    <img id="lb-img" alt="" class="block w-full h-[80dvh] object-contain bg-black">
+    <p id="lb-cap" class="px-4 py-3 text-sm font-semibold border-t border-white/[.08]"></p>
+    <button type="button" class="absolute top-2 right-2 w-11 h-11 rounded bg-ink-950/80 hairline grid place-items-center" data-close aria-label="Κλείσιμο"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button type="button" id="lb-prev" class="absolute left-2 top-[40%] w-11 h-11 rounded bg-ink-950/80 hairline grid place-items-center" aria-label="Προηγούμενη"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button type="button" id="lb-next" class="absolute right-2 top-[40%] w-11 h-11 rounded bg-ink-950/80 hairline grid place-items-center" aria-label="Επόμενη"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</dialog>
+
+<!-- ============ 6. AUTHORITY ============ -->
+<section id="cutman" class="py-20 lg:py-28 bg-ink-900 border-y border-white/[.06]" aria-labelledby="cutman-title">
+  <div class="mx-auto max-w-site px-5 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+    <div class="lg:col-span-5 reveal" data-fx="clip">
+      <figure class="ph ph-fade aspect-[4/5]">
+        <img src="media/web/cutman-prep.webp" srcset="media/web/cutman-prep-sm.webp 527w, media/web/cutman-prep.webp 1054w" sizes="(min-width:1024px) 40vw, 100vw" width="1054" height="1400" alt="Ο Mr. Killo προετοιμάζει γάζα στα αποδυτήρια με μπλούζα IMMAF" loading="lazy" class="object-[50%_40%]">
+        <figcaption>
+          <p class="font-display font-extrabold text-3xl uppercase" data-i18n="who.name">Mr. Killo</p>
+          <p class="text-sm text-steel mt-1" data-i18n="who.role">Πρώτος Έλληνας πιστοποιημένος Cutman από την IMMAF</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="lg:col-span-7">
+      <p class="eyebrow reveal" data-i18n="who.eyebrow">04 — Ο Cutman</p>
+      <h2 id="cutman-title" class="h-display text-5xl sm:text-6xl mt-3 reveal h-accent" data-i18n="who.title">Ψυχραιμία, τεχνική, κανονισμοί</h2>
+      <div class="mt-6 space-y-4 text-[#C9D2DE] leading-relaxed prose-c reveal">
+        <p data-i18n="who.p0"><strong class="text-gauze">Ο πρώτος Έλληνας πιστοποιημένος cutman από την IMMAF</strong> και επίσημος cutman της διοργάνωσης <strong class="text-gauze">Cage Survivor</strong>. Με υπόβαθρο διασώστη πληρώματος ασθενοφόρου, πιστοποίηση στον έλεγχο αιμορραγιών και στην ΚΑΡΠΑ/AED.</p>
+        <p data-i18n="who.p1">Δουλεύουμε σε γωνίες Boxing, MMA, Kickboxing και Muay Thai, σε ερασιτεχνικές, επαγγελματικές και white-collar διοργανώσεις. Ο ρόλος μας είναι συγκεκριμένος: σωστό δέσιμο πριν τον αγώνα και γρήγορη, καθαρή δουλειά στα 60 δευτερόλεπτα του διαλείμματος.</p>
+        <p data-i18n="who.p2">Η φιλοσοφία μας είναι απλή: η ασφάλεια του αθλητή προηγείται του αποτελέσματος. Δεν χρησιμοποιούμε τίποτα που δεν επιτρέπει η επιτροπή και δεν παίρνουμε ποτέ αποφάσεις που ανήκουν στον γιατρό.</p>
+      </div>
+
+      <dl class="mt-8 grid sm:grid-cols-3 hairline rounded-md overflow-hidden reveal">
+        <div class="p-4 sm:p-5 border-b sm:border-b-0 sm:border-r border-white/[.08]"><dt class="num text-blood-500 text-sm font-bold">IMMAF</dt><dd class="font-semibold mt-1.5 text-sm leading-snug" data-i18n="who.s1">Πιστοποιημένος Cutman — ο πρώτος στην Ελλάδα</dd></div>
+        <div class="p-4 sm:p-5 border-b sm:border-b-0 sm:border-r border-white/[.08]"><dt class="num text-blood-500 text-sm font-bold">CAGE SURVIVOR</dt><dd class="font-semibold mt-1.5 text-sm leading-snug" data-i18n="who.s2">Επίσημος cutman της διοργάνωσης</dd></div>
+        <div class="p-4 sm:p-5"><dt class="num text-blood-500 text-sm font-bold">EMT</dt><dd class="font-semibold mt-1.5 text-sm leading-snug" data-i18n="who.s3">Διασώστης — πλήρωμα ασθενοφόρου</dd></div>
+      </dl>
+
+      <div class="mt-8 reveal">
+        <h3 class="eyebrow !text-gauze" data-i18n="who.cert.h">Πιστοποιήσεις & εκπαίδευση</h3>
+        <ul class="mt-3 flex flex-wrap gap-2 text-sm">
+          <li class="hairline rounded px-3 py-1.5" data-i18n="who.c1">Cutman — IMMAF</li>
+          <li class="hairline rounded px-3 py-1.5">ERC — CPR / AED</li>
+          <li class="hairline rounded px-3 py-1.5">NAEMT — Bleeding Control (BCon)</li>
+          <li class="hairline rounded px-3 py-1.5" data-i18n="who.c2">Ε.Ε.Σ. — Σχολή Σαμαριτών & Διασωστών</li>
+          <li class="hairline rounded px-3 py-1.5" data-i18n="who.c3">Ναυαγοσωστική Σχολή</li>
+          <li class="hairline rounded px-3 py-1.5" data-i18n="who.c4">Δ.Ι.Ε.Κ. — Διασώστης, Πλήρωμα Ασθενοφόρου</li>
+        </ul>
+        <h3 class="eyebrow !text-gauze mt-6" data-i18n="who.sem.h">Σεμινάρια Cutman στην Ελλάδα</h3>
+        <ul class="mt-3 flex flex-wrap gap-2 text-sm">
+          <li class="hairline rounded px-3 py-1.5" data-i18n="who.t1">Μιχάλης Σιούλης — Cutman Sports Physio</li>
+          <li class="hairline rounded px-3 py-1.5" data-i18n="who.t2">Δημήτριος Μπακιρτζής — Action Med-Trauma and Therapy</li>
+        </ul>
+      </div>
+
+      <div class="mt-10 card p-6 reveal">
+        <h3 class="font-display font-extrabold text-2xl uppercase" data-i18n="hyg.h">Πρότυπα Υγιεινής & Εξοπλισμού</h3>
+        <ul class="mt-5 grid sm:grid-cols-2 gap-x-6 gap-y-4 text-[.95rem]">
+          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="hyg.1">Γάντια νιτριλίου μιας χρήσης, αλλαγή ανά αθλητή</span></li>
+          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="hyg.2">Σφραγισμένη γάζα & tape — ανοίγει μπροστά στον επόπτη</span></li>
+          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="hyg.3">Απολύμανση enswell και εργαλείων πριν από κάθε αγώνα</span></li>
+          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="hyg.4">Ατομικά αναλώσιμα ανά γωνία — καμία κοινή χρήση</span></li>
+          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="hyg.5">Μόνο αιμοστατικά που επιτρέπει η αρμόδια επιτροπή</span></li>
+          <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="hyg.6">Ασφαλής απόρριψη βιολογικών αποβλήτων</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IMMAF-NEWS (αυτόματη ενημέρωση από data/feeds.json) ============ -->
+<section id="immaf-news" class="py-20 lg:py-24 bg-ink-950" aria-labelledby="immaf-news-title">
+  <div class="mx-auto max-w-site px-5 lg:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="eyebrow reveal flex items-center gap-2"><span class="relative inline-flex w-2 h-2" aria-hidden="true"><span class="absolute inset-0 rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping"></span><span class="relative w-2 h-2 rounded-full bg-emerald-400"></span></span><span data-i18n="nx.eyebrow">Αυτόματη ενημέρωση · IMMAF</span></p>
+        <h2 id="immaf-news-title" class="h-display text-5xl sm:text-6xl mt-3 reveal h-accent" data-i18n="nx.title">Νέα από την Παγκόσμια Ομοσπονδία</h2>
+        <p class="mt-4 text-[#C9D2DE] prose-c reveal" data-i18n="nx.lead">Οι τελευταίες ανακοινώσεις της IMMAF — της διεθνούς ομοσπονδίας ερασιτεχνικού MMA που πιστοποιεί cutmen, κανονισμούς και πρωταθλήματα.</p>
+      </div>
+      <div class="flex flex-col items-start lg:items-end gap-2 reveal">
+        <a href="https://immaf.org/news/" target="_blank" rel="noopener" class="btn btn-ghost !min-h-[44px] text-sm"><span data-i18n="nx.more">Όλα τα νέα στο immaf.org</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <p class="num text-[.7rem] text-[#8B98AB]" data-feed-updated></p>
+      </div>
+    </div>
+    <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3" data-feed="immaf" data-badge="IMMAF" aria-live="polite" aria-busy="true">
+      <li class="card p-5 h-[148px] animate-pulse" aria-hidden="true"></li><li class="card p-5 h-[148px] animate-pulse hidden sm:block" aria-hidden="true"></li><li class="card p-5 h-[148px] animate-pulse hidden lg:block" aria-hidden="true"></li>
+    </ul>
+    <noscript><p class="text-[#C9D2DE]">Ενεργοποιήστε τη JavaScript για να δείτε τα τελευταία νέα.</p></noscript>
+  </div>
+</section>
+
+<!-- ============ 7. COMPLIANCE ============ -->
+<section aria-labelledby="compliance-title" class="py-16 lg:py-20">
+  <div class="mx-auto max-w-site px-5 lg:px-8">
+    <div class="relative card p-6 sm:p-8 border-l-4 !border-l-blood-600 reveal" data-fx="left" role="note">
+      <div class="flex flex-col sm:flex-row gap-5">
+        <svg class="shrink-0" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="1.8" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        <div>
+          <h2 id="compliance-title" class="text-lg font-extrabold" data-i18n="comp.h">Ιατρική & κανονιστική διευκρίνιση</h2>
+          <p class="mt-3 text-[#C9D2DE] leading-relaxed max-w-[80ch]" data-i18n="comp.p">Οι υπηρεσίες cutman είναι ανεξάρτητες από την ιατρική κάλυψη της διοργάνωσης και <strong class="text-gauze">δεν αντικαθιστούν τον γιατρό αγώνων (ringside doctor)</strong>. Η τελική απόφαση για συνέχιση ή διακοπή ενός αγώνα ανήκει αποκλειστικά στον διαιτητή και τον γιατρό. Εργαζόμαστε μόνο με υλικά και ουσίες που επιτρέπει η εκάστοτε ομοσπονδία ή επιτροπή.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEMINARS ============ -->
+<section id="seminars" data-seminar class="py-20 lg:py-24 border-t border-white/[.06]" aria-labelledby="sem-title">
+  <div class="mx-auto max-w-site px-5 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-7">
+      <p class="eyebrow reveal" data-i18n="sem.eyebrow">05 — Εκπαίδευση</p>
+      <h2 id="sem-title" class="h-display text-5xl sm:text-6xl mt-3 reveal h-accent" data-i18n="sem.title">Σεμινάρια Cutman & Hand Wrapping</h2>
+      <p class="mt-5 text-[#C9D2DE] prose-c leading-relaxed reveal" data-i18n="sem.lead">Πρακτικό, μικρό τμήμα, πολλή ώρα στα χέρια. Για προπονητές, αθλητές και cornermen που θέλουν να δένουν σωστά και να δουλεύουν με ασφάλεια στη γωνία.</p>
+      <ul class="mt-7 grid sm:grid-cols-2 gap-3 reveal">
+        <li class="card fx-card p-4"><p class="num text-xs text-blood-500 font-bold">MODULE 01</p><p class="font-bold mt-1" data-i18n="sem.m1">Δέσιμο ανά κανονισμό & μέγεθος γαντιού</p></li>
+        <li class="card fx-card p-4"><p class="num text-xs text-blood-500 font-bold">MODULE 02</p><p class="font-bold mt-1" data-i18n="sem.m2">Οργάνωση & υγιεινή γωνίας</p></li>
+        <li class="card fx-card p-4"><p class="num text-xs text-blood-500 font-bold">MODULE 03</p><p class="font-bold mt-1" data-i18n="sem.m3">Οιδήματα, αιμορραγίες & όρια ρόλου</p></li>
+        <li class="card fx-card p-4"><p class="num text-xs text-blood-500 font-bold">MODULE 04</p><p class="font-bold mt-1" data-i18n="sem.m4">Πρακτική εξάσκηση & αξιολόγηση</p></li>
+      </ul>
+    </div>
+    <div class="lg:col-span-5 reveal">
+      <figure class="ph ph-fade aspect-[16/10] mb-4 reveal" data-fx="clip">
+        <img src="media/web/seminar-table-sm.webp" width="525" height="700" alt="Εκπαίδευση σε αγωνιστικό hand wrapping με tape πάνω σε μαξιλάρι στήριξης" loading="lazy" class="object-[50%_60%]">
+      </figure>
+      <div class="card p-6">
+        <dl class="divide-y divide-white/[.06] text-sm">
+          <div class="flex justify-between py-3"><dt class="text-steel" data-i18n="sem.k1">Διάρκεια</dt><dd class="font-semibold" data-i18n="sem.v1">1 ημέρα · 6 ώρες</dd></div>
+          <div class="flex justify-between py-3"><dt class="text-steel" data-i18n="sem.k2">Συμμετέχοντες</dt><dd class="font-semibold" data-i18n="sem.v2">Έως 12 άτομα</dd></div>
+          <div class="flex justify-between py-3"><dt class="text-steel" data-i18n="sem.k3">Υλικά</dt><dd class="font-semibold" data-i18n="sem.v3">Περιλαμβάνονται</dd></div>
+          <div class="flex justify-between py-3"><dt class="text-steel" data-i18n="sem.k4">Βεβαίωση</dt><dd class="font-semibold" data-i18n="sem.v4">Παρακολούθησης</dd></div>
+          <div class="flex justify-between py-3"><dt class="text-steel" data-i18n="sem.k5">Σε σύλλογο</dt><dd class="font-semibold" data-i18n="sem.v5">Κατόπιν αιτήματος</dd></div>
+        </dl>
+        <a href="#booking" class="btn btn-ghost w-full mt-5" data-service-preset="seminar" data-i18n="sem.cta">Εκδήλωση ενδιαφέροντος</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EVENTS-GREECE (αυτόματη ενημέρωση από data/feeds.json) ============ -->
+<section id="events-greece" class="py-20 lg:py-24 bg-ink-900 border-t border-white/[.06]" aria-labelledby="events-greece-title">
+  <div class="mx-auto max-w-site px-5 lg:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="eyebrow reveal flex items-center gap-2"><span class="relative inline-flex w-2 h-2" aria-hidden="true"><span class="absolute inset-0 rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping"></span><span class="relative w-2 h-2 rounded-full bg-emerald-400"></span></span><span data-i18n="ev.eyebrow">Αυτόματη ενημέρωση · Ελλάδα</span></p>
+        <h2 id="events-greece-title" class="h-display text-5xl sm:text-6xl mt-3 reveal h-accent" data-i18n="ev.title">MMA στην Ελλάδα: events & αποτελέσματα</h2>
+        <p class="mt-4 text-[#C9D2DE] prose-c reveal" data-i18n="ev.lead">Galas, πανελλήνια πρωταθλήματα, εθνική ομάδα και αποτελέσματα αθλητών από την ελληνική σκηνή του MMA.</p>
+      </div>
+      <div class="flex flex-col items-start lg:items-end gap-2 reveal">
+        <a href="https://news.google.com/search?q=MMA%20%CE%95%CE%BB%CE%BB%CE%AC%CE%B4%CE%B1&hl=el&gl=GR&ceid=GR:el" target="_blank" rel="noopener" class="btn btn-ghost !min-h-[44px] text-sm"><span data-i18n="ev.more">Περισσότερα νέα</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <p class="num text-[.7rem] text-[#8B98AB]" data-feed-updated></p>
+      </div>
+    </div>
+    <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3" data-feed="greece" data-badge="GR" aria-live="polite" aria-busy="true">
+      <li class="card p-5 h-[148px] animate-pulse" aria-hidden="true"></li><li class="card p-5 h-[148px] animate-pulse hidden sm:block" aria-hidden="true"></li><li class="card p-5 h-[148px] animate-pulse hidden lg:block" aria-hidden="true"></li>
+    </ul>
+    <noscript><p class="text-[#C9D2DE]">Ενεργοποιήστε τη JavaScript για να δείτε τα τελευταία νέα.</p></noscript>
+  </div>
+</section>
+
+<!-- ============ 8. FAQ ============ -->
+<section id="faq" class="py-20 lg:py-28 bg-ink-900 border-y border-white/[.06]" aria-labelledby="faq-title">
+  <div class="mx-auto max-w-site px-5 lg:px-8 grid lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-4">
+      <p class="eyebrow reveal" data-i18n="faq.eyebrow">06 — Συχνές ερωτήσεις</p>
+      <h2 id="faq-title" class="h-display text-5xl sm:text-6xl mt-3 reveal h-accent" data-i18n="faq.title">Πριν κλείσετε</h2>
+      <p class="mt-5 text-[#C9D2DE] reveal" data-i18n="faq.lead">Δεν βρίσκετε την απάντηση; Στείλτε μας μήνυμα — απαντάμε συνήθως την ίδια μέρα.</p>
+    </div>
+    <div class="lg:col-span-8 space-y-3">
+      <details class="faq card reveal" name="faq">
+        <summary class="flex items-start justify-between gap-4 p-5 font-bold min-h-[56px]"><span><span class="num text-blood-500 text-sm mr-3">01</span><span data-i18n="faq.1.q">Μπορώ να κλείσω μόνο αγωνιστικό hand wrapping χωρίς υποστήριξη γωνίας;</span></span><svg class="chev shrink-0 mt-1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="faq-body px-5 pb-5 -mt-1 text-[#C2CBD8] leading-relaxed" data-i18n="faq.1.a">Ναι. Το hand wrapping κλείνεται και αυτόνομα. Ερχόμαστε στα αποδυτήρια πριν τον έλεγχο, δένουμε σύμφωνα με τον κανονισμό και το μέγεθος γαντιών, και ο επόπτης υπογράφει το δέσιμο. Αν αργότερα χρειαστείτε cutman στη γωνία, το προσθέτουμε στην ίδια κράτηση.</div>
+      </details>
+      <details class="faq card reveal" name="faq">
+        <summary class="flex items-start justify-between gap-4 p-5 font-bold min-h-[56px]"><span><span class="num text-blood-500 text-sm mr-3">02</span><span data-i18n="faq.2.q">Καλύπτετε ερασιτεχνικούς, επαγγελματικούς και white-collar αγώνες;</span></span><svg class="chev shrink-0 mt-1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="faq-body px-5 pb-5 -mt-1 text-[#C2CBD8] leading-relaxed" data-i18n="faq.2.a">Ναι, και τους τρεις. Οι κανονισμοί διαφέρουν σημαντικά — π.χ. στο ποσό γάζας και tape, στο αν επιτρέπεται tape πάνω από τις αρθρώσεις ή στα επιτρεπόμενα αιμοστατικά — γι' αυτό ζητάμε πάντα τον κανονισμό της διοργάνωσης πριν τον αγώνα.</div>
+      </details>
+      <details class="faq card reveal" name="faq">
+        <summary class="flex items-start justify-between gap-4 p-5 font-bold min-h-[56px]"><span><span class="num text-blood-500 text-sm mr-3">03</span><span data-i18n="faq.3.q">Πώς διαμορφώνεται το κόστος των υπηρεσιών;</span></span><svg class="chev shrink-0 mt-1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="faq-body px-5 pb-5 -mt-1 text-[#C2CBD8] leading-relaxed" data-i18n="faq.3.a">Εξαρτάται από την υπηρεσία (μόνο wrapping, πλήρης γωνία ή κάλυψη κάρτας), τον αριθμό αθλητών ή αγώνων, την πόλη και τη συνολική διάρκεια της βραδιάς. Μετά το brief στέλνουμε γραπτή προσφορά με τα υλικά να περιλαμβάνονται. Για εκτός Αττικής αναφέρονται ξεχωριστά τα έξοδα μετακίνησης.</div>
+      </details>
+      <details class="faq card reveal" name="faq">
+        <summary class="flex items-start justify-between gap-4 p-5 font-bold min-h-[56px]"><span><span class="num text-blood-500 text-sm mr-3">04</span><span data-i18n="faq.4.q">Πόσο νωρίς πρέπει να γίνει η κράτηση;</span></span><svg class="chev shrink-0 mt-1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="faq-body px-5 pb-5 -mt-1 text-[#C2CBD8] leading-relaxed" data-i18n="faq.4.a">Για μεμονωμένο αθλητή, ιδανικά 2–3 εβδομάδες πριν. Για ολόκληρη fight card, τουλάχιστον 4–6 εβδομάδες, ώστε να οριστεί ομάδα και χρονοδιάγραμμα. Αιτήματα της τελευταίας στιγμής τα εξετάζουμε — στείλτε στο WhatsApp για την ταχύτερη απάντηση.</div>
+      </details>
+      <details class="faq card reveal" name="faq">
+        <summary class="flex items-start justify-between gap-4 p-5 font-bold min-h-[56px]"><span><span class="num text-blood-500 text-sm mr-3">05</span><span data-i18n="faq.5.q">Αντικαθιστά ο cutman τον γιατρό του αγώνα;</span></span><svg class="chev shrink-0 mt-1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="faq-body px-5 pb-5 -mt-1 text-[#C2CBD8] leading-relaxed" data-i18n="faq.5.a">Όχι. Ο cutman διαχειρίζεται κοψίματα και οιδήματα ανάμεσα στους γύρους, μέσα στα όρια που ορίζει ο κανονισμός. Η ιατρική αξιολόγηση και η απόφαση για συνέχιση ή διακοπή ανήκουν αποκλειστικά στον ringside γιατρό και τον διαιτητή.</div>
+      </details>
+      <details class="faq card reveal" name="faq">
+        <summary class="flex items-start justify-between gap-4 p-5 font-bold min-h-[56px]"><span><span class="num text-blood-500 text-sm mr-3">06</span><span data-i18n="faq.6.q">Τι υλικά χρησιμοποιούνται και πώς εξασφαλίζεται η συμμόρφωση με τους κανονισμούς;</span></span><svg class="chev shrink-0 mt-1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="faq-body px-5 pb-5 -mt-1 text-[#C2CBD8] leading-relaxed" data-i18n="faq.6.a">Βαμβακερή ιατρική γάζα και αθλητικό tape σε σφραγισμένες συσκευασίες, βαζελίνη, enswell και μόνο αιμοστατικά που επιτρέπει η αρμόδια επιτροπή. Το δέσιμο γίνεται μπροστά στον επόπτη ή τον εκπρόσωπο της αντίπαλης γωνίας και υπογράφεται πριν φορεθούν τα γάντια.</div>
+      </details>
+      <details class="faq card reveal" name="faq">
+        <summary class="flex items-start justify-between gap-4 p-5 font-bold min-h-[56px]"><span><span class="num text-blood-500 text-sm mr-3">07</span><span data-i18n="faq.7.q">Ταξιδεύετε εκτός Αθήνας ή στο εξωτερικό;</span></span><svg class="chev shrink-0 mt-1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="faq-body px-5 pb-5 -mt-1 text-[#C2CBD8] leading-relaxed" data-i18n="faq.7.a">Ναι. Καλύπτουμε διοργανώσεις σε όλη την Ελλάδα και συνοδεύουμε αθλητές σε αγώνες στο εξωτερικό. Μετακίνηση και διαμονή συμφωνούνται εκ των προτέρων στην προσφορά.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. BOOKING FORM ============ -->
+<section id="booking" class="py-20 lg:py-28" aria-labelledby="booking-title">
+  <div class="mx-auto max-w-site px-5 lg:px-8">
+    <div class="max-w-2xl">
+      <p class="eyebrow reveal" data-i18n="form.eyebrow">07 — Fight Brief</p>
+      <h2 id="booking-title" class="h-display text-5xl sm:text-6xl mt-3 reveal h-accent" data-i18n="form.title">Ζήτησε διαθεσιμότητα</h2>
+      <p class="mt-5 text-[#C9D2DE] reveal" data-i18n="form.lead">Συμπληρώστε ό,τι γνωρίζετε — τα υπόλοιπα τα ξεκαθαρίζουμε μαζί. Απάντηση με διαθεσιμότητα και προσφορά, συνήθως μέσα σε 24 ώρες.</p>
+    </div>
+
+    <div class="mt-12 grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+      <form id="brief-form" class="lg:col-span-8 card p-5 sm:p-8 reveal" data-fx="left" novalidate aria-describedby="form-req-note">
+        <div id="error-summary" class="hidden mb-6 border border-red-400/40 bg-red-500/10 rounded p-4" tabindex="-1" role="alert" aria-labelledby="es-title">
+          <p id="es-title" class="font-bold text-red-200" data-i18n="form.errsum">Ελέγξτε τα παρακάτω πεδία:</p>
+          <ul class="mt-2 list-disc pl-5 text-sm text-red-100 space-y-1"></ul>
+        </div>
+
+        <p id="form-req-note" class="text-xs text-steel mb-6"><span class="text-blood-500">*</span> <span data-i18n="form.req">Υποχρεωτικά πεδία</span></p>
+
+        <fieldset>
+          <legend class="num text-xs tracking-widest text-steel uppercase mb-4" data-i18n="form.g1">A · Στοιχεία</legend>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div class="field sm:col-span-2">
+              <label for="f-name"><span data-i18n="f.name">Ονοματεπώνυμο</span> <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-name" name="name" class="input" type="text" autocomplete="name" required aria-describedby="e-name" data-i18n-ph="f.name.ph" placeholder="π.χ. Γιώργος Παπαδόπουλος">
+              <p id="e-name" class="err" data-i18n="e.name">Γράψτε το ονοματεπώνυμό σας.</p>
+            </div>
+            <div class="field">
+              <label for="f-role"><span data-i18n="f.role">Ιδιότητα</span> <span class="req" aria-hidden="true">*</span></label>
+              <select id="f-role" name="role" class="input" required aria-describedby="e-role">
+                <option value="" data-i18n="f.choose">Επιλέξτε…</option>
+                <option value="athlete" data-i18n="f.role.a">Αθλητής</option>
+                <option value="coach" data-i18n="f.role.c">Προπονητής</option>
+                <option value="promoter" data-i18n="f.role.p">Διοργανωτής / Promoter</option>
+              </select>
+              <p id="e-role" class="err" data-i18n="e.role">Επιλέξτε ιδιότητα.</p>
+            </div>
+            <div class="field">
+              <label for="f-phone"><span data-i18n="f.phone">Τηλέφωνο</span> <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-phone" name="phone" class="input" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e-phone" placeholder="69X XXX XXXX">
+              <p id="e-phone" class="err" data-i18n="e.phone">Γράψτε ένα έγκυρο τηλέφωνο (τουλάχιστον 10 ψηφία).</p>
+            </div>
+            <div class="field sm:col-span-2">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" class="input" type="email" autocomplete="email" aria-describedby="e-email" placeholder="name@domain.gr">
+              <p id="e-email" class="err" data-i18n="e.email">Το email δεν έχει σωστή μορφή (π.χ. name@domain.gr).</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="mt-8 pt-8 border-t border-white/[.06]">
+          <legend class="num text-xs tracking-widest text-steel uppercase mb-4" data-i18n="form.g2">B · Αγώνας</legend>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div class="field">
+              <label for="f-sport"><span data-i18n="f.sport">Άθλημα</span> <span class="req" aria-hidden="true">*</span></label>
+              <select id="f-sport" name="sport" class="input" required aria-describedby="e-sport">
+                <option value="" data-i18n="f.choose">Επιλέξτε…</option>
+                <option value="Boxing">Boxing</option>
+                <option value="MMA">MMA</option>
+                <option value="Kickboxing">Kickboxing</option>
+                <option value="Muay Thai">Muay Thai</option>
+                <option value="other" data-i18n="f.other">Άλλο</option>
+              </select>
+              <p id="e-sport" class="err" data-i18n="e.sport">Επιλέξτε άθλημα.</p>
+            </div>
+            <div class="field">
+              <label for="f-service"><span data-i18n="f.service">Υπηρεσία</span> <span class="req" aria-hidden="true">*</span></label>
+              <select id="f-service" name="service" class="input" required aria-describedby="e-service">
+                <option value="" data-i18n="f.choose">Επιλέξτε…</option>
+                <option value="wrap" data-i18n="f.svc.w">Μόνο Hand Wrapping</option>
+                <option value="corner" data-i18n="f.svc.c">Πλήρης Υποστήριξη Γωνίας</option>
+                <option value="card" data-i18n="f.svc.f">Κάλυψη Fight Card</option>
+                <option value="seminar" data-seminar data-i18n="f.svc.s">Σεμινάριο</option>
+              </select>
+              <p id="e-service" class="err" data-i18n="e.service">Επιλέξτε υπηρεσία.</p>
+            </div>
+            <div class="field">
+              <label for="f-date"><span data-i18n="f.date">Ημερομηνία αγώνα</span> <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-date" name="date" class="input" type="date" required aria-describedby="e-date">
+              <p id="e-date" class="err" data-i18n="e.date">Επιλέξτε σημερινή ή μελλοντική ημερομηνία.</p>
+            </div>
+            <div class="field">
+              <label for="f-count"><span data-i18n="f.count">Αριθμός αθλητών</span> <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-count" name="count" class="input num" type="number" inputmode="numeric" min="1" max="99" value="1" required aria-describedby="h-count e-count">
+              <p id="h-count" class="hint" data-i18n="h.count">Για fight card: συνολικός αριθμός αθλητών που χρειάζονται cutman.</p>
+              <p id="e-count" class="err" data-i18n="e.count">Βάλτε αριθμό από 1 έως 99.</p>
+            </div>
+            <div class="field sm:col-span-2">
+              <label for="f-venue"><span data-i18n="f.venue">Πόλη & Venue</span> <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-venue" name="venue" class="input" type="text" autocomplete="address-level2" required aria-describedby="e-venue" data-i18n-ph="f.venue.ph" placeholder="π.χ. Αθήνα — Γήπεδο Ταε Κβον Ντο">
+              <p id="e-venue" class="err" data-i18n="e.venue">Γράψτε πόλη και χώρο διεξαγωγής.</p>
+            </div>
+            <div class="field sm:col-span-2">
+              <label for="f-notes" data-i18n="f.notes">Σημειώσεις</label>
+              <textarea id="f-notes" name="notes" rows="4" class="input !min-h-[120px] resize-y" aria-describedby="h-notes" data-i18n-ph="f.notes.ph" placeholder="Διοργάνωση / ομοσπονδία, μέγεθος γαντιών, ώρα ελέγχου, ειδικοί κανονισμοί…"></textarea>
+              <p id="h-notes" class="hint" data-i18n="h.notes">Όσο πιο συγκεκριμένα, τόσο ακριβέστερη η προσφορά.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="mt-6 flex items-start gap-3">
+          <input id="f-consent" name="consent" type="checkbox" required class="mt-1 w-5 h-5 accent-red-600 shrink-0" aria-describedby="e-consent">
+          <label for="f-consent" class="text-sm text-[#C2CBD8]"><span data-i18n="f.consent">Συμφωνώ με την επεξεργασία των στοιχείων μου για την απάντηση στο αίτημα, σύμφωνα με την</span> <button type="button" class="underline underline-offset-2 text-gauze hover:text-white" data-open="dlg-privacy" data-i18n="f.privacy">Πολιτική Απορρήτου</button>. <span class="text-blood-500" aria-hidden="true">*</span></label>
+        </div>
+        <p id="e-consent" class="err ml-8" data-i18n="e.consent">Απαιτείται η συγκατάθεσή σας για να σας απαντήσουμε.</p>
+
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+          <button type="submit" class="btn btn-primary sm:flex-1" data-action="email">
+            <svg class="spin hidden animate-spin" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3"/></svg>
+            <span data-i18n="form.send">Αποστολή Brief</span>
+          </button>
+          <button type="submit" class="btn btn-wa sm:flex-1" data-action="whatsapp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>
+            <span data-i18n="form.wa">Αποστολή μέσω WhatsApp</span>
+          </button>
+        </div>
+        <p class="hint mt-3" data-i18n="form.wa.hint">Το WhatsApp ανοίγει με έτοιμο μήνυμα που περιέχει όλα τα στοιχεία της φόρμας — απλώς πατήστε αποστολή.</p>
+        <div id="form-status" class="sr-only" aria-live="polite"></div>
+      </form>
+
+      <!-- Contact card -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-[96px] card p-6 reveal" data-fx="right" aria-labelledby="contact-title">
+        <h3 id="contact-title" class="font-display font-extrabold text-3xl uppercase" data-i18n="ct.h">Άμεση επικοινωνία</h3>
+        <ul class="mt-6 space-y-1">
+          <li><a href="tel:+306900000000" class="flex items-center gap-4 py-3 -mx-2 px-2 rounded hover:bg-white/[.04] transition-colors">
+            <span class="w-10 h-10 hairline rounded grid place-items-center shrink-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+            <span><span class="block text-xs text-steel" data-i18n="ct.phone">Τηλέφωνο</span><span class="block font-bold num">690 000 0000</span></span></a></li>
+          <li><a href="https://wa.me/306900000000" target="_blank" rel="noopener" data-wa-link class="flex items-center gap-4 py-3 -mx-2 px-2 rounded hover:bg-white/[.04] transition-colors">
+            <span class="w-10 h-10 hairline rounded grid place-items-center shrink-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg></span>
+            <span><span class="block text-xs text-steel">WhatsApp</span><span class="block font-bold" data-i18n="ct.wa">Γρηγορότερη απάντηση</span></span></a></li>
+          <li><a href="mailto:info@apexcutman.gr" class="flex items-center gap-4 py-3 -mx-2 px-2 rounded hover:bg-white/[.04] transition-colors">
+            <span class="w-10 h-10 hairline rounded grid place-items-center shrink-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>
+            <span><span class="block text-xs text-steel">Email</span><span class="block font-bold break-all">info@apexcutman.gr</span></span></a></li>
+        </ul>
+        <dl class="mt-5 pt-5 border-t border-white/[.06] space-y-4 text-sm">
+          <div><dt class="text-xs text-steel" data-i18n="ct.hours">Ωράριο επικοινωνίας</dt><dd class="font-semibold mt-0.5" data-i18n="ct.hours.v">Δευ – Σάβ · 10:00 – 21:00</dd><dd class="text-[#A9B5C6] mt-0.5" data-i18n="ct.hours.n">Ημέρα αγώνα: διαθέσιμοι όλη μέρα</dd></div>
+          <div><dt class="text-xs text-steel" data-i18n="ct.area">Περιοχή</dt><dd class="font-semibold mt-0.5" data-i18n="ct.area.v">Αθήνα · όλη η Ελλάδα · εξωτερικό</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ 10. FOOTER ============ -->
+<footer class="border-t border-white/[.08] bg-ink-950 pb-24 sm:pb-0">
+  <div class="mx-auto max-w-site px-5 lg:px-8 py-14 grid sm:grid-cols-2 lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-5">
+      <a href="#top" class="inline-flex" aria-label="Cutman Mr. Killo — αρχή σελίδας">
+        <img src="media/web/logo-sm.png" width="150" height="158" alt="Λογότυπο Cutman Mr. Killo" loading="lazy" class="w-[150px] h-auto">
+      </a>
+      <p class="mt-4 text-sm text-[#A9B5C6] max-w-sm" data-i18n="ft.about">Cutman & αγωνιστικό hand wrapping για Boxing, MMA, Kickboxing και Muay Thai. Αθήνα — όλη η Ελλάδα.</p>
+      <ul class="mt-5 flex gap-2" aria-label="Social media">
+        <li><a href="https://www.instagram.com/apexcutman" target="_blank" rel="noopener" aria-label="Instagram @apexcutman" class="w-11 h-11 hairline rounded grid place-items-center hover:border-white/30 transition-colors"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a></li>
+        <li><a href="https://wa.me/306900000000" target="_blank" rel="noopener" data-wa-link aria-label="WhatsApp" class="w-11 h-11 hairline rounded grid place-items-center hover:border-white/30 transition-colors"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg></a></li>
+        <li><a href="mailto:info@apexcutman.gr" aria-label="Email" class="w-11 h-11 hairline rounded grid place-items-center hover:border-white/30 transition-colors"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></a></li>
+      </ul>
+    </div>
+    <nav class="lg:col-span-3" aria-label="Γρήγοροι σύνδεσμοι">
+      <h2 class="eyebrow" data-i18n="ft.links">Σύνδεσμοι</h2>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        <li><a class="text-[#C2CBD8] hover:text-white" href="#services" data-i18n="nav.services">Υπηρεσίες</a></li>
+        <li><a class="text-[#C2CBD8] hover:text-white" href="#brief" data-i18n="nav.promoters">Για Promoters</a></li>
+        <li><a class="text-[#C2CBD8] hover:text-white" href="#process" data-i18n="nav.process">Διαδικασία</a></li>
+        <li><a class="text-[#C2CBD8] hover:text-white" href="#cutman" data-i18n="nav.cutman">Ο Cutman</a></li>
+        <li data-seminar><a class="text-[#C2CBD8] hover:text-white" href="#seminars" data-i18n="nav.seminars">Σεμινάρια</a></li>
+        <li><a class="text-[#C2CBD8] hover:text-white" href="#immaf-news" data-i18n="nav.news">Νέα IMMAF</a></li>
+        <li><a class="text-[#C2CBD8] hover:text-white" href="#events-greece" data-i18n="nav.eventsgr">MMA Events Ελλάδα</a></li>
+        <li><a class="text-[#C2CBD8] hover:text-white" href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="lg:col-span-4">
+      <h2 class="eyebrow" data-i18n="ft.contact">Επικοινωνία</h2>
+      <ul class="mt-4 space-y-2.5 text-sm text-[#C2CBD8]">
+        <li><a class="hover:text-white num" href="tel:+306900000000">+30 690 000 0000</a></li>
+        <li><a class="hover:text-white" href="mailto:info@apexcutman.gr">info@apexcutman.gr</a></li>
+        <li><a class="hover:text-white" href="https://www.instagram.com/apexcutman" target="_blank" rel="noopener">@apexcutman</a></li>
+        <li data-i18n="ct.area.v">Αθήνα · όλη η Ελλάδα · εξωτερικό</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/[.06]">
+    <div class="mx-auto max-w-site px-5 lg:px-8 py-6 flex flex-col sm:flex-row gap-3 justify-between text-xs text-[#8B98AB]">
+      <p>© <span id="year">2026</span> CUTMAN MR. KILLO. <span data-i18n="ft.rights">Με την επιφύλαξη παντός δικαιώματος.</span></p>
+      <div class="flex gap-5">
+        <button type="button" class="hover:text-white underline-offset-2 hover:underline" data-open="dlg-privacy" data-i18n="ft.privacy">Πολιτική Απορρήτου (GDPR)</button>
+        <button type="button" class="hover:text-white underline-offset-2 hover:underline" data-open="dlg-terms" data-i18n="ft.terms">Όροι Υπηρεσιών</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile sticky CTA bar -->
+<div id="mobile-cta" class="sm:hidden fixed inset-x-0 bottom-0 z-40 p-3 bg-ink-950/95 backdrop-blur border-t border-white/10 grid grid-cols-2 gap-2 transition-transform duration-300 translate-y-full" style="padding-bottom:max(.75rem, env(safe-area-inset-bottom))">
+  <a href="https://wa.me/306900000000" target="_blank" rel="noopener" data-wa-link class="btn btn-wa !px-3 text-sm">WhatsApp</a>
+  <a href="#booking" class="btn btn-primary !px-3 text-sm" data-i18n="cta.bookshort">Κράτηση Αγώνα</a>
+</div>
+
+<!-- Modals -->
+<dialog id="dlg-privacy" aria-labelledby="dlg-privacy-t">
+  <div class="flex items-center justify-between gap-4 p-5 border-b border-white/[.08] sticky top-0 bg-ink-900">
+    <h2 id="dlg-privacy-t" class="font-extrabold text-lg" data-i18n="pv.h">Πολιτική Απορρήτου (GDPR)</h2>
+    <button type="button" class="w-11 h-11 hairline rounded grid place-items-center" data-close aria-label="Κλείσιμο"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="p-5 sm:p-6 space-y-4 text-sm text-[#C9D2DE] leading-relaxed overflow-y-auto" data-i18n="pv.body">
+    <p><strong class="text-gauze">Υπεύθυνος επεξεργασίας:</strong> CUTMAN MR. KILLO, Αθήνα · info@apexcutman.gr.</p>
+    <p><strong class="text-gauze">Ποια δεδομένα συλλέγουμε:</strong> όσα μας στέλνετε μέσω της φόρμας, του email ή του WhatsApp — ονοματεπώνυμο, τηλέφωνο, email, στοιχεία αγώνα και σημειώσεις. Δεν ζητάμε και δεν αποθηκεύουμε ιατρικό ιστορικό πέρα από ό,τι μας γνωστοποιείτε οικειοθελώς για την ασφάλεια του αθλητή.</p>
+    <p><strong class="text-gauze">Σκοπός & νομική βάση:</strong> απάντηση στο αίτημά σας και εκτέλεση της συμφωνίας (άρθ. 6 παρ. 1 β' ΓΚΠΔ), με βάση τη συγκατάθεσή σας (άρθ. 6 παρ. 1 α').</p>
+    <p><strong class="text-gauze">Διατήρηση:</strong> έως 24 μήνες από την τελευταία επικοινωνία, εκτός αν απαιτείται μεγαλύτερο διάστημα από φορολογική νομοθεσία.</p>
+    <p><strong class="text-gauze">Αποδέκτες:</strong> δεν πωλούμε ούτε μοιραζόμαστε τα δεδομένα σας. Μηνύματα WhatsApp υπόκεινται στους όρους της Meta Platforms.</p>
+    <p><strong class="text-gauze">Τα δικαιώματά σας:</strong> πρόσβαση, διόρθωση, διαγραφή, περιορισμός, φορητότητα και ανάκληση συγκατάθεσης, με email στο info@apexcutman.gr. Μπορείτε να υποβάλετε καταγγελία στην Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (www.dpa.gr).</p>
+    <p><strong class="text-gauze">Cookies:</strong> ο ιστότοπος δεν χρησιμοποιεί cookies παρακολούθησης. </p>
+  </div>
+</dialog>
+
+<dialog id="dlg-terms" aria-labelledby="dlg-terms-t">
+  <div class="flex items-center justify-between gap-4 p-5 border-b border-white/[.08] sticky top-0 bg-ink-900">
+    <h2 id="dlg-terms-t" class="font-extrabold text-lg" data-i18n="tm.h">Όροι Υπηρεσιών</h2>
+    <button type="button" class="w-11 h-11 hairline rounded grid place-items-center" data-close aria-label="Κλείσιμο"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="p-5 sm:p-6 space-y-4 text-sm text-[#C9D2DE] leading-relaxed overflow-y-auto" data-i18n="tm.body">
+    <p><strong class="text-gauze">1. Κράτηση:</strong> η κράτηση οριστικοποιείται με γραπτή επιβεβαίωση (email ή WhatsApp) και, όπου συμφωνηθεί, με προκαταβολή.</p>
+    <p><strong class="text-gauze">2. Ακύρωση:</strong> ακύρωση έως 7 ημέρες πριν τον αγώνα χωρίς χρέωση. Μετά, παρακρατείται η προκαταβολή. Αν ο αγώνας ακυρωθεί από τη διοργάνωση, η προκαταβολή μεταφέρεται σε νέα ημερομηνία.</p>
+    <p><strong class="text-gauze">3. Πεδίο υπηρεσίας:</strong> οι υπηρεσίες cutman και hand wrapping παρέχονται εντός των κανονισμών της εκάστοτε ομοσπονδίας ή επιτροπής. Δεν αποτελούν ιατρική πράξη και δεν αντικαθιστούν τον γιατρό του αγώνα.</p>
+    <p><strong class="text-gauze">4. Αποφάσεις αγώνα:</strong> η απόφαση συνέχισης ή διακοπής ανήκει αποκλειστικά στον διαιτητή και τον ringside γιατρό.</p>
+    <p><strong class="text-gauze">5. Υποχρεώσεις πελάτη:</strong> έγκαιρη αποστολή κανονισμών, ακριβής ενημέρωση για ώρες και πρόσβαση, και γνωστοποίηση σχετικών τραυματισμών του αθλητή.</p>
+    <p><strong class="text-gauze">6. Μετακινήσεις:</strong> για υπηρεσίες εκτός Αττικής ή στο εξωτερικό, τα έξοδα μετακίνησης και διαμονής συμφωνούνται στην προσφορά.</p>
+  </div>
+</dialog>
+
+<div id="toast" class="fixed z-[60] left-1/2 bottom-24 sm:bottom-6 w-[min(92vw,440px)]" role="status" aria-live="polite">
+  <div class="card !bg-ink-800 px-4 py-3 flex gap-3 items-start shadow-2xl">
+    <svg class="shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+    <p id="toast-msg" class="text-sm font-semibold"></p>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ================= CONFIG — αλλάξτε εδώ ================= */
+  const CONFIG = {
+    brand: 'CUTMAN MR. KILLO',
+    whatsapp: '306900000000',          // διεθνής μορφή, χωρίς + και κενά
+    email: 'info@apexcutman.gr',
+    seminars: true,                    // false = απόκρυψη όλων των στοιχείων σεμιναρίων
+    formEndpoint: ''                   // π.χ. 'https://formspree.io/f/xxxx' — κενό = άνοιγμα email (mailto)
+  };
+
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Seminars toggle ---------- */
+  if (!CONFIG.seminars) $$('[data-seminar]').forEach(el => { el.hidden = true; if (el.tagName === 'OPTION') el.remove(); });
+  $$('[data-wa-link]').forEach(a => a.href = `https://wa.me/${CONFIG.whatsapp}`);
+  $('#year').textContent = new Date().getFullYear();
+
+  /* ---------- i18n ---------- */
+  const EN = {
+    'skip':'Skip to content',
+    'nav.events':'Events','nav.news':'IMMAF News','nav.eventsgr':'MMA Events Greece',
+    'nx.eyebrow':'Auto-updated · IMMAF','nx.title':'News from the World Federation','nx.lead':'The latest announcements from IMMAF — the international amateur MMA federation that certifies cutmen and sets rules and championships.','nx.more':'All news on immaf.org',
+    'ev.eyebrow':'Auto-updated · Greece','ev.title':'MMA in Greece: events & results','ev.lead':'Galas, national championships, the national team and fighter results from the Greek MMA scene.','ev.more':'More news',
+    'nav.services':'Services','nav.promoters':'For Promoters','nav.process':'Process','nav.cutman':'The Cutman','nav.seminars':'Seminars',
+    'cta.book':'Book a Date','cta.bookshort':'Book a Fight','cta.availability':'Check Availability','cta.wa':'Message us on WhatsApp',
+    'hero.eyebrow':'Cutman & Hand Wrapping · Athens — Greece — Abroad',
+    'hero.title':'Fighter protection starts <span class="text-blood-500">before the first bell</span>',
+    'hero.sub':'Competition hand wrapping with gauze & tape, plus cut and swelling management in the corner — for <strong class="text-gauze font-semibold">Boxing, MMA, Kickboxing & Muay Thai</strong>. For individual fighters and full fight cards.',
+    'hero.card.k':'Between rounds','hero.card.v':'Pressure, cold, clear vision. In 60 seconds.',
+    'trust.1':'100% cotton medical gauze, sealed','trust.2':'Compliant with federation rules','trust.3':'From one fighter to a full fight card','trust.4':'Athens, all of Greece & abroad',
+    'svc.eyebrow':'01 — Services','svc.title':'What we handle',
+    'svc.lead':'Book each service on its own or combined. Materials and technique always follow the rules of the specific event.',
+    'svc.1.t':'Competition Hand Wrapping','svc.1.d':'Hand wraps with medical gauze and tape, adapted to glove size, the fighter\'s style and the federation\'s rules. Professional, amateur and white-collar bouts.','svc.1.n':'Also available on its own',
+    'svc.2.t':'Corner Support','svc.2.d':'Work inside the 60-second break: bleeding control, reducing swelling and haematomas with enswell, Vaseline and approved haemostatics — so the fighter keeps vision and composure.','svc.2.n':'Includes hand wrapping',
+    'svc.3.t':'Event Coverage','svc.3.d':'A coordinated cutman team for the whole card. Locker-room schedule, checks on permitted materials and a smooth flow up to the first bell — and after the last.','svc.3.n':'One point of contact',
+    'svc.4.t':'Seminars','svc.4.d':'Hands-on training for coaches, fighters and cornermen. Wrapping by ruleset, corner hygiene and basic injury management. Certificate of attendance.','svc.4.n':'Limited places',
+    'brief.eyebrow':'02 — Before the fight','brief.title':'What we need from you',
+    'brief.lead':'A complete brief means the right materials, the right time in the locker room and no surprises at the glove check. Choose your role.',
+    'tab.a':'Fighter / Coach','tab.b':'Promoter / Organiser','tab.a.cta':'Send a fighter brief','tab.b.cta':'Send an event brief',
+    'a.1.t':'Date & event','a.1.d':'Event name, city, venue and federation/commission.',
+    'a.2.t':'Glove size','a.2.d':'Ounces (8/10/12 oz) or MMA gloves — this sets wrap thickness.',
+    'a.3.t':'Corner team','a.3.d':'Who is chief second and how many people are allowed in the corner.',
+    'a.4.t':'Wrapping or full corner','a.4.d':'Hand wraps only, or a cutman present for every round.',
+    'a.5.t':'Check & weigh-in times','a.5.d':'Inspector\'s glove/wrap check time and estimated bout time.',
+    'a.6.t':'Injury history','a.6.d':'Recent cuts, scar tissue or hand injuries we should know about.',
+    'p.1.t':'Number of bouts','p.1.d':'Full fight card, disciplines and categories (pro / amateur / white-collar).',
+    'p.2.t':'Running order & times','p.2.d':'Bout order, start time, main event and any intermissions.',
+    'p.3.t':'Material rules','p.3.d':'Permitted gauze/tape amounts and haemostatics set by the commission or federation.',
+    'p.4.t':'Accreditation & access','p.4.d':'Credentials, locker-room and corner access, prep space.',
+    'p.5.t':'Number of cutmen','p.5.d':'Per corner or neutral cutmen — we recommend based on the card.',
+    'p.6.t':'Medical cover','p.6.d':'Ringside doctor and ambulance details for coordination on fight night.',
+    'proc.eyebrow':'03 — Process','proc.title':'How we work',
+    'proc.1.t':'Brief & rules','proc.1.d':'Send the form or a WhatsApp message with the bout details and the event\'s ruleset.',
+    'proc.2.t':'Plan, materials & cost','proc.2.d':'We confirm availability, materials, arrival times and final cost in writing. No hidden charges.',
+    'proc.3.t':'Locker room & inspection','proc.3.d':'Early arrival, hand wrapping, inspector sign-off and a check of all corner equipment.',
+    'proc.4.t':'Corner & post-fight care','proc.4.d':'Present at every break, safe wrap removal and hand-over to the doctor when needed.',
+    'who.name':'Mr. Killo','who.role':'First Greek cutman certified by IMMAF','who.eyebrow':'04 — The Cutman','who.title':'Composure, technique, rules',
+    'who.p0':'<strong class="text-gauze">The first Greek cutman certified by IMMAF</strong> and official cutman of the <strong class="text-gauze">Cage Survivor</strong> promotion. Background as an ambulance-crew EMT, certified in bleeding control and CPR/AED.',
+    'who.p1':'We work corners in Boxing, MMA, Kickboxing and Muay Thai at amateur, professional and white-collar events. The role is specific: correct wraps before the fight and fast, clean work inside the 60-second break.',
+    'who.p2':'Our philosophy is simple: the fighter\'s safety comes before the result. We use nothing the commission doesn\'t permit, and we never make calls that belong to the doctor.',
+    'who.s1':'Certified cutman — the first in Greece','who.s2':'Official cutman of the promotion','who.s3':'EMT — ambulance crew',
+    'who.cert.h':'Certifications & training','who.c1':'Cutman — IMMAF','who.c2':'Hellenic Red Cross — Samaritans & Rescuers School','who.c3':'Lifeguard School','who.c4':'Vocational Institute — EMT, Ambulance Crew','who.sem.h':'Cutman seminars in Greece','who.t1':'Michalis Sioulis — Cutman Sports Physio','who.t2':'Dimitrios Bakirtzis — Action Med-Trauma and Therapy','brief.fig':'Cage Survivor · Cageside',
+    'gal.eyebrow':'From the corner','gal.title':'Locker room, ring, cage','gal.lead':'Real moments from fights and training: hand wrapping, pre-fight checks and work in the corner.',
+    'g.1':'Ring corner · Fight night','g.2':'Cage Survivor · Pre-walkout check','g.3':'Wraps signed by the inspector','g.4':'Locker room · Hand wrapping','g.5':'Preparing materials','g.6':'Tape over gauze','g.7':'Gauze base','g.8':'Wrist support','g.9':'Hands-on training',
+    'hyg.h':'Hygiene & Equipment Standards',
+    'hyg.1':'Single-use nitrile gloves, changed per fighter','hyg.2':'Sealed gauze & tape — opened in front of the inspector','hyg.3':'Enswell and tools disinfected before every bout','hyg.4':'Individual consumables per corner — nothing shared','hyg.5':'Only haemostatics permitted by the commission','hyg.6':'Safe disposal of biological waste',
+    'comp.h':'Medical & regulatory notice',
+    'comp.p':'Cutman services are independent of the event\'s medical cover and <strong class="text-gauze">do not replace the ringside doctor</strong>. The final decision to continue or stop a bout belongs solely to the referee and the doctor. We work only with materials and substances permitted by the relevant federation or commission.',
+    'sem.eyebrow':'05 — Training','sem.title':'Cutman & Hand Wrapping Seminars',
+    'sem.lead':'Practical, small groups, lots of hands-on time. For coaches, fighters and cornermen who want to wrap correctly and work safely in the corner.',
+    'sem.m1':'Wrapping by ruleset & glove size','sem.m2':'Corner organisation & hygiene','sem.m3':'Swelling, cuts & the limits of the role','sem.m4':'Practice & assessment',
+    'sem.k1':'Duration','sem.v1':'1 day · 6 hours','sem.k2':'Participants','sem.v2':'Up to 12','sem.k3':'Materials','sem.v3':'Included','sem.k4':'Certificate','sem.v4':'Of attendance','sem.k5':'At your gym','sem.v5':'On request','sem.cta':'Register interest',
+    'faq.eyebrow':'06 — FAQ','faq.title':'Before you book','faq.lead':'Can\'t find the answer? Send us a message — we usually reply the same day.',
+    'faq.1.q':'Can I book competition hand wrapping only, without corner support?','faq.1.a':'Yes. Hand wrapping can be booked on its own. We come to the locker room before the check, wrap to the ruleset and glove size, and the inspector signs the wraps. If you later need a cutman in the corner, we add it to the same booking.',
+    'faq.2.q':'Do you cover amateur, professional and white-collar bouts?','faq.2.a':'Yes, all three. Rules differ significantly — e.g. gauze and tape amounts, whether tape is allowed over the knuckles, or which haemostatics are permitted — so we always ask for the event\'s ruleset beforehand.',
+    'faq.3.q':'How is pricing calculated?','faq.3.a':'It depends on the service (wrapping only, full corner or card coverage), the number of fighters or bouts, the city and the length of the night. After the brief we send a written quote with materials included. Travel outside Attica is listed separately.',
+    'faq.4.q':'How far in advance should I book?','faq.4.a':'For an individual fighter, ideally 2–3 weeks ahead. For a full fight card, at least 4–6 weeks, so the team and schedule can be set. Last-minute requests are considered — WhatsApp is the fastest way to reach us.',
+    'faq.5.q':'Does the cutman replace the ringside doctor?','faq.5.a':'No. The cutman manages cuts and swelling between rounds within the limits of the ruleset. Medical assessment and the decision to continue or stop belong solely to the ringside doctor and the referee.',
+    'faq.6.q':'What materials are used and how is compliance ensured?','faq.6.a':'Cotton medical gauze and athletic tape in sealed packs, Vaseline, enswell and only haemostatics permitted by the commission. Wrapping is done in front of the inspector or the opposing corner\'s representative and signed before gloves go on.',
+    'faq.7.q':'Do you travel outside Athens or abroad?','faq.7.a':'Yes. We cover events across Greece and travel with fighters to bouts abroad. Travel and accommodation are agreed in advance in the quote.',
+    'form.eyebrow':'07 — Fight Brief','form.title':'Check availability','form.lead':'Fill in what you know — we\'ll sort out the rest together. Reply with availability and a quote, usually within 24 hours.',
+    'form.errsum':'Please check the following fields:','form.req':'Required fields','form.g1':'A · Contact','form.g2':'B · Bout',
+    'f.name':'Full name','f.name.ph':'e.g. George Papadopoulos','f.role':'Role','f.choose':'Choose…','f.role.a':'Fighter','f.role.c':'Coach','f.role.p':'Organiser / Promoter',
+    'f.phone':'Phone','f.sport':'Discipline','f.other':'Other','f.service':'Service','f.svc.w':'Hand Wrapping only','f.svc.c':'Full Corner Support','f.svc.f':'Fight Card Coverage','f.svc.s':'Seminar',
+    'f.date':'Fight date','f.count':'Number of fighters','h.count':'For a fight card: total fighters needing a cutman.','f.venue':'City & venue','f.venue.ph':'e.g. Athens — Tae Kwon Do Stadium',
+    'f.notes':'Notes','f.notes.ph':'Event / federation, glove size, check time, special rules…','h.notes':'The more specific, the more accurate the quote.',
+    'f.consent':'I agree to the processing of my data to reply to this request, in line with the','f.privacy':'Privacy Policy',
+    'e.name':'Enter your full name.','e.role':'Choose a role.','e.phone':'Enter a valid phone number (at least 10 digits).','e.email':'Email format is not valid (e.g. name@domain.com).','e.sport':'Choose a discipline.','e.service':'Choose a service.','e.date':'Choose today or a future date.','e.count':'Enter a number from 1 to 99.','e.venue':'Enter the city and venue.','e.consent':'We need your consent to reply.',
+    'form.send':'Send Brief','form.wa':'Send via WhatsApp','form.wa.hint':'WhatsApp opens with a ready message containing every field of the form — just press send.',
+    'ct.h':'Direct contact','ct.phone':'Phone','ct.wa':'Fastest reply','ct.hours':'Contact hours','ct.hours.v':'Mon – Sat · 10:00 – 21:00','ct.hours.n':'Fight day: available all day','ct.area':'Area','ct.area.v':'Athens · all of Greece · abroad',
+    'ft.about':'Cutman & competition hand wrapping for Boxing, MMA, Kickboxing and Muay Thai. Athens — all of Greece.','ft.links':'Links','ft.contact':'Contact','ft.rights':'All rights reserved.','ft.privacy':'Privacy Policy (GDPR)','ft.terms':'Terms of Service',
+    'pv.h':'Privacy Policy (GDPR)',
+    'pv.body':'<p><strong class="text-gauze">Controller:</strong> CUTMAN MR. KILLO, Athens · info@apexcutman.gr.</p><p><strong class="text-gauze">Data we collect:</strong> what you send through the form, email or WhatsApp — name, phone, email, bout details and notes. We do not request or store medical history beyond what you voluntarily share for the fighter\'s safety.</p><p><strong class="text-gauze">Purpose & legal basis:</strong> replying to your request and performing the agreement (Art. 6(1)(b) GDPR), based on your consent (Art. 6(1)(a)).</p><p><strong class="text-gauze">Retention:</strong> up to 24 months after last contact, unless tax law requires longer.</p><p><strong class="text-gauze">Recipients:</strong> we do not sell or share your data. WhatsApp messages are subject to Meta Platforms\' terms.</p><p><strong class="text-gauze">Your rights:</strong> access, rectification, erasure, restriction, portability and withdrawal of consent via info@apexcutman.gr. You may complain to the Hellenic Data Protection Authority (www.dpa.gr).</p><p><strong class="text-gauze">Cookies:</strong> this site uses no tracking cookies.</p>',
+    'tm.h':'Terms of Service',
+    'tm.body':'<p><strong class="text-gauze">1. Booking:</strong> confirmed by written confirmation (email or WhatsApp) and, where agreed, a deposit.</p><p><strong class="text-gauze">2. Cancellation:</strong> free up to 7 days before the bout. After that, the deposit is retained. If the event cancels the bout, the deposit moves to a new date.</p><p><strong class="text-gauze">3. Scope:</strong> cutman and hand wrapping services are provided within the rules of the relevant federation or commission. They are not a medical act and do not replace the event doctor.</p><p><strong class="text-gauze">4. Bout decisions:</strong> the decision to continue or stop belongs solely to the referee and the ringside doctor.</p><p><strong class="text-gauze">5. Client duties:</strong> timely delivery of rules, accurate timing and access information, and disclosure of relevant fighter injuries.</p><p><strong class="text-gauze">6. Travel:</strong> for services outside Attica or abroad, travel and accommodation costs are agreed in the quote.</p>'
+  };
+  const ARIA_EN = { menuOpen:'Open menu', menuClose:'Close menu', close:'Close' };
+  const ARIA_EL = { menuOpen:'Άνοιγμα μενού', menuClose:'Κλείσιμο μενού', close:'Κλείσιμο' };
+
+  // Cache Greek originals
+  $$('[data-i18n]').forEach(el => el.dataset.el = el.innerHTML);
+  $$('[data-i18n-ph]').forEach(el => el.dataset.elPh = el.placeholder);
+
+  let lang = 'el';
+  function setLang(next) {
+    lang = next === 'en' ? 'en' : 'el';
+    document.documentElement.lang = lang;
+    $$('[data-i18n]').forEach(el => {
+      const v = lang === 'en' ? EN[el.dataset.i18n] : el.dataset.el;
+      if (v != null) el.innerHTML = v;
+    });
+    $$('[data-i18n-ph]').forEach(el => el.placeholder = lang === 'en' ? (EN[el.dataset.i18nPh] || el.dataset.elPh) : el.dataset.elPh);
+    $$('.lang-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    $$('[data-close]').forEach(b => b.setAttribute('aria-label', (lang === 'en' ? ARIA_EN : ARIA_EL).close));
+    syncMenuLabel();
+  }
+  $$('.lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+  /* ---------- Header + mobile menu ---------- */
+  const header = $('#site-header'), menuBtn = $('#menu-btn'), mnav = $('#mobile-nav'), mcta = $('#mobile-cta');
+  function syncMenuLabel() {
+    const open = menuBtn.getAttribute('aria-expanded') === 'true';
+    const t = lang === 'en' ? ARIA_EN : ARIA_EL;
+    menuBtn.setAttribute('aria-label', open ? t.menuClose : t.menuOpen);
+  }
+  function toggleMenu(force) {
+    const open = force ?? menuBtn.getAttribute('aria-expanded') !== 'true';
+    menuBtn.setAttribute('aria-expanded', String(open));
+    mnav.classList.toggle('open', open);
+    $('.i-open', menuBtn).classList.toggle('hidden', open);
+    $('.i-close', menuBtn).classList.toggle('hidden', !open);
+    header.classList.toggle('is-scrolled', open || scrollY > 8);
+    syncMenuLabel();
+  }
+  menuBtn.addEventListener('click', () => toggleMenu());
+  $$('a', mnav).forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && mnav.classList.contains('open')) { toggleMenu(false); menuBtn.focus(); } });
+
+  let ticking = false;
+  const heroH = () => $('#top').offsetHeight * 0.6;
+  addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      header.classList.toggle('is-scrolled', scrollY > 8 || mnav.classList.contains('open'));
+      const nearForm = $('#booking').getBoundingClientRect().top < innerHeight * 0.8;
+      mcta.classList.toggle('translate-y-full', scrollY < heroH() || nearForm);
+      ticking = false;
+    });
+  }, { passive: true });
+
+  /* ---------- Active nav ---------- */
+  const navLinks = $$('header nav a.nav-link');
+  const secObs = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      navLinks.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + en.target.id)));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ['services','brief','process','cutman','seminars','events-greece','faq','booking'].forEach(id => { const s = document.getElementById(id); if (s && !s.hidden) secObs.observe(s); });
+
+  /* ---------- Reveal ---------- */
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const ro = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        const sibs = $$('.reveal', en.target.parentElement);
+        en.target.style.transitionDelay = Math.min(sibs.indexOf(en.target), 5) * 50 + 'ms';
+        en.target.classList.add('in'); ro.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    $$('.reveal, .draw-line').forEach(el => ro.observe(el));
+  } else $$('.reveal, .draw-line').forEach(el => el.classList.add('in'));
+
+  /* ---------- Motion: progress, parallax, spotlight ---------- */
+  const prog = $('#progress'), plx = $$('[data-parallax]');
+  let mTick = false;
+  function motionFrame() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    if (!reduceMotion && innerWidth >= 1024) plx.forEach(el => el.style.transform = `translate3d(0, ${(scrollY * parseFloat(el.dataset.parallax)).toFixed(1)}px, 0)`);
+    mTick = false;
+  }
+  addEventListener('scroll', () => { if (!mTick) { mTick = true; requestAnimationFrame(motionFrame); } }, { passive: true });
+  motionFrame();
+  if (!reduceMotion && matchMedia('(hover: hover)').matches) {
+    document.addEventListener('pointermove', e => {
+      const c = e.target.closest && e.target.closest('.fx-card'); if (!c) return;
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+  }
+
+  /* ---------- Tabs (WAI-ARIA pattern) ---------- */
+  const tabs = $$('[role="tab"]');
+  function selectTab(tab, focus) {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', e => {
+      const k = e.key; let n = null;
+      if (k === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      if (k === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (k === 'Home') n = tabs[0]; if (k === 'End') n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); selectTab(n, true); }
+    });
+  });
+  // "For promoters" nav link opens promoter tab
+  $$('a[href="#brief"]').forEach(a => a.addEventListener('click', () => selectTab($('#tab-promoter'))));
+
+  /* ---------- Presets from CTAs ---------- */
+  const form = $('#brief-form');
+  $$('[data-role-preset]').forEach(a => a.addEventListener('click', () => {
+    const p = a.dataset.rolePreset;
+    if (p === 'promoter') { form.elements.role.value = 'promoter'; form.elements.service.value = 'card'; }
+    else { form.elements.role.value = 'athlete'; }
+  }));
+  $$('[data-service-preset]').forEach(a => a.addEventListener('click', () => { form.elements.service.value = a.dataset.servicePreset; }));
+
+  /* ---------- Dialogs ---------- */
+  $$('[data-open]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.open).showModal()));
+  $$('dialog').forEach(d => {
+    $$('[data-close]', d).forEach(b => b.addEventListener('click', () => d.close()));
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  });
+
+  /* ---------- Form ---------- */
+  const today = new Date(); today.setHours(0,0,0,0);
+  form.elements.date.min = today.toISOString().slice(0,10);
+
+  const rules = {
+    name:   v => v.trim().length >= 3,
+    role:   v => !!v,
+    phone:  v => v.replace(/\D/g,'').length >= 10,
+    email:  v => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+    sport:  v => !!v,
+    service:v => !!v,
+    date:   v => !!v && new Date(v + 'T00:00:00') >= today,
+    count:  v => /^\d+$/.test(v) && +v >= 1 && +v <= 99,
+    venue:  v => v.trim().length >= 3,
+    consent:(_, el) => el.checked
+  };
+  function check(name) {
+    const el = form.elements[name];
+    const ok = rules[name](el.value, el);
+    el.setAttribute('aria-invalid', String(!ok));
+    $('#e-' + name).classList.toggle('show', !ok);
+    return ok;
+  }
+  Object.keys(rules).forEach(n => {
+    const el = form.elements[n];
+    el.addEventListener('blur', () => { if (el.value || el.type === 'checkbox') check(n); });
+    el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', () => { if (el.getAttribute('aria-invalid') === 'true') check(n); });
+  });
+
+  const optText = sel => sel.selectedIndex > 0 ? sel.options[sel.selectedIndex].text : '—';
+  function fmtDate(v) { if (!v) return '—'; const [y,m,d] = v.split('-'); return `${d}/${m}/${y}`; }
+  function compose() {
+    const f = form.elements, L = lang === 'en';
+    const lines = [
+      L ? `FIGHT BRIEF — ${CONFIG.brand}` : `FIGHT BRIEF — ${CONFIG.brand}`,
+      '',
+      `${L?'Name':'Ονοματεπώνυμο'}: ${f.name.value.trim()}`,
+      `${L?'Role':'Ιδιότητα'}: ${optText(f.role)}`,
+      `${L?'Discipline':'Άθλημα'}: ${optText(f.sport)}`,
+      `${L?'Service':'Υπηρεσία'}: ${optText(f.service)}`,
+      `${L?'Fight date':'Ημερομηνία'}: ${fmtDate(f.date.value)}`,
+      `${L?'City & venue':'Πόλη & Venue'}: ${f.venue.value.trim()}`,
+      `${L?'Fighters':'Αριθμός αθλητών'}: ${f.count.value}`,
+      `${L?'Phone':'Τηλέφωνο'}: ${f.phone.value.trim()}`,
+      f.email.value.trim() ? `Email: ${f.email.value.trim()}` : null,
+      f.notes.value.trim() ? `\n${L?'Notes':'Σημειώσεις'}:\n${f.notes.value.trim()}` : null
+    ].filter(x => x !== null);
+    return lines.join('\n');
+  }
+
+  const summary = $('#error-summary');
+  function toast(msg) {
+    $('#toast-msg').textContent = msg; const t = $('#toast');
+    t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 4500);
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const action = e.submitter?.dataset.action || 'email';
+    const bad = Object.keys(rules).filter(n => !check(n));
+    const ul = $('ul', summary); ul.innerHTML = '';
+    if (bad.length) {
+      bad.forEach(n => {
+        const li = document.createElement('li'); const a = document.createElement('a');
+        a.href = '#' + form.elements[n].id; a.className = 'underline';
+        a.textContent = $('#e-' + n).textContent;
+        a.addEventListener('click', ev => { ev.preventDefault(); form.elements[n].focus(); });
+        li.appendChild(a); ul.appendChild(li);
+      });
+      summary.classList.remove('hidden'); summary.focus();
+      return;
+    }
+    summary.classList.add('hidden');
+    const msg = compose();
+
+    if (action === 'whatsapp') {
+      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      toast(lang === 'en' ? 'WhatsApp opened with your brief — press send.' : 'Το WhatsApp άνοιξε με το brief σας — πατήστε αποστολή.');
+      return;
+    }
+
+    const btn = e.submitter; btn.disabled = true; $('.spin', btn)?.classList.remove('hidden');
+    try {
+      if (CONFIG.formEndpoint) {
+        const res = await fetch(CONFIG.formEndpoint, { method:'POST', headers:{ 'Accept':'application/json' }, body:new FormData(form) });
+        if (!res.ok) throw new Error(res.status);
+        form.reset(); form.elements.count.value = 1;
+        toast(lang === 'en' ? 'Brief sent. We\'ll reply within 24 hours.' : 'Το brief στάλθηκε. Θα απαντήσουμε μέσα σε 24 ώρες.');
+      } else {
+        const subj = `Fight Brief — ${form.elements.name.value.trim()} — ${fmtDate(form.elements.date.value)}`;
+        location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
+        toast(lang === 'en' ? 'Your email app opened with the brief ready.' : 'Η εφαρμογή email άνοιξε με έτοιμο το brief.');
+      }
+    } catch (err) {
+      toast(lang === 'en' ? 'Sending failed. Please try WhatsApp or call us.' : 'Η αποστολή απέτυχε. Δοκιμάστε WhatsApp ή τηλεφωνήστε μας.');
+    } finally {
+      btn.disabled = false; $('.spin', btn)?.classList.add('hidden');
+    }
+  });
+
+  /* ---------- Live feeds (data/feeds.json, ενημερώνεται από scripts/update_feeds.py) ---------- */
+  let feedData = null;
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmtFeedDate = iso => new Date(iso).toLocaleDateString(lang === 'en' ? 'en-GB' : 'el-GR', { day:'2-digit', month:'short', year:'numeric' });
+  function renderFeeds() {
+    $$('[data-feed]').forEach(ul => {
+      ul.setAttribute('aria-busy', 'false');
+      const items = feedData && feedData[ul.dataset.feed];
+      if (!items || !items.length) {
+        ul.innerHTML = `<li class="card p-5 sm:col-span-2 lg:col-span-3 text-[#C9D2DE]">${lang === 'en' ? 'News is not available right now. Use the link above to see the latest.' : 'Τα νέα δεν είναι διαθέσιμα αυτή τη στιγμή. Δείτε τα τελευταία από τον σύνδεσμο παραπάνω.'}</li>`;
+        return;
+      }
+      ul.innerHTML = items.map((it, i) => `
+        <li class="feed-in ${i > 5 ? 'hidden sm:block' : ''}" style="animation-delay:${i * 60}ms">
+          <a href="${esc(it.url)}" target="_blank" rel="noopener" class="card fx-card group h-full p-5 flex flex-col gap-3">
+            <span class="flex items-center justify-between gap-3 num text-[.7rem] text-steel">
+              <span><span class="text-blood-500 font-bold">${esc(ul.dataset.badge)}</span> · <time datetime="${esc(it.date)}">${esc(fmtFeedDate(it.date))}</time></span>
+              <svg class="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+            <span class="font-bold leading-snug text-gauze">${esc(it.title)}</span>
+            <span class="mt-auto text-xs text-[#8B98AB]">${esc(it.source)}<span class="sr-only"> (${lang === 'en' ? 'opens in a new tab' : 'ανοίγει σε νέα καρτέλα'})</span></span>
+          </a>
+        </li>`).join('');
+    });
+    $$('[data-feed-updated]').forEach(p => {
+      p.textContent = feedData && feedData.updated
+        ? (lang === 'en' ? 'Updated: ' : 'Ενημέρωση: ') + new Date(feedData.updated).toLocaleString(lang === 'en' ? 'en-GB' : 'el-GR', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' })
+        : '';
+    });
+  }
+  fetch('data/feeds.json', { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(d => { feedData = d; })
+    .catch(() => { feedData = null; })
+    .finally(renderFeeds);
+  $$('.lang-btn').forEach(b => b.addEventListener('click', () => { if (feedData !== undefined) renderFeeds(); }));
+
+  /* ---------- Gallery lightbox ---------- */
+  const lb = $('#lightbox'), lbImg = $('#lb-img'), lbCap = $('#lb-cap');
+  const gBtns = $$('[data-lightbox]'); let gi = 0;
+  function showG(i) {
+    gi = (i + gBtns.length) % gBtns.length;
+    const im = $('img', gBtns[gi]);
+    lbImg.src = im.dataset.full; lbImg.alt = im.alt;
+    lbCap.textContent = $('span', gBtns[gi]).textContent;
+  }
+  gBtns.forEach((b, i) => b.addEventListener('click', () => { showG(i); lb.showModal(); }));
+  $('#lb-prev').addEventListener('click', () => showG(gi - 1));
+  $('#lb-next').addEventListener('click', () => showG(gi + 1));
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showG(gi - 1); if (e.key === 'ArrowRight') showG(gi + 1); });
+
+  /* ---------- Init language ---------- */
+  const urlLang = new URLSearchParams(location.search).get('lang');
+  setLang(urlLang === 'en' ? 'en' : 'el'); // Ελληνικά πάντα ως προεπιλογή
+})();
+</script>
+</body>
+</html>

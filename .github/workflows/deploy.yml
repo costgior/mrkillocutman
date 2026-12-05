@@ -1,0 +1,52 @@
+# Δημοσιεύει το site στο GitHub Pages.
+# Τρέχει σε κάθε push, κάθε 6 ώρες (για φρέσκα νέα IMMAF / MMA Ελλάδα) και χειροκίνητα.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Αν αποτύχει η λήψη, μένει το data/feeds.json που υπάρχει στο repo
+      - name: Refresh news feeds
+        run: python scripts/update_feeds.py || echo "Feed refresh failed — keeping committed data"
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r data _site/
+          mkdir -p _site/media
+          cp -r media/web _site/media/
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
