@@ -93,12 +93,14 @@
   .num{ font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums; }
   .prose-c{ max-width:62ch; }
   /* Πλήρης στοίχιση κειμένου σε όλο το site (παράγραφοι, FAQ, cards, modals) */
-  main p:not(.eyebrow):not(.num):not(.ph-spec):not(.err):not(.hint),
+  main p:where(:not(.eyebrow, .num, .ph-spec, .err, .hint)),
   .faq-body, dialog p, footer p.max-w-sm{
     text-align:justify; text-justify:inter-word;
     -webkit-hyphens:auto; hyphens:auto; hyphenate-limit-chars:7 3 3;
     text-wrap:pretty; overflow-wrap:break-word;
   }
+  /* Μέσα στα boxes/κάρτες: αριστερή στοίχιση (χωρίς κενά από το justify) */
+  main .card p, main .card span{ text-align:left; -webkit-hyphens:manual; hyphens:manual; }
 
   /* Buttons */
   .btn{ display:inline-flex; align-items:center; justify-content:center; gap:.6rem; min-height:48px; padding:.8rem 1.35rem;
